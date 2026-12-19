@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#051B24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DS Visual" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <title>DS Visual Support · juswundering</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-grad: linear-gradient(180deg, #C87654 0%, #E3A587 48%, #FBF0E8 100%);
+      --glass: rgba(255, 250, 246, 0.34);
+      --glass-strong: rgba(255, 250, 246, 0.62);
+      --glass-input: rgba(255, 250, 246, 0.78);
+      --text-main: #1F1412;
+      --text-muted: #4A312B;
+      --amber-text: #8C2D19;
+      --active-bg: #1F1412;
+      --active-fg: #FBBF24;
+      --border: rgba(95, 45, 34, 0.28);
+      --hint-bg: rgba(140, 45, 25, 0.12);
+      --hint-border: #8C2D19;
+      --danger-bg: rgba(185, 28, 28, 0.14);
+      --danger-border: #B91C1C;
+      --danger-text: #7F1D1D;
+      --ok-bg: rgba(21, 128, 61, 0.14);
+      --ok-border: #15803D;
+      --ok-text: #14532D;
+    }
+
+    body.dark-mode {
+      color-scheme: dark;
+      --bg-grad: linear-gradient(180deg, #051B24 0%, #144B5E 48%, #3690AA 100%);
+      --glass: rgba(8, 35, 45, 0.88);
+      --glass-strong: #114557;
+      --glass-input: #07232E;
+      --text-main: #D6EFEA;
+      --text-muted: #A9D2CA;
+      --amber-text: #FBBF24;
+      --active-bg: #051B24;
+      --active-fg: #FBBF24;
+      --border: rgba(120, 200, 218, 0.34);
+      --hint-bg: rgba(251, 191, 36, 0.14);
+      --hint-border: #FBBF24;
+      --danger-bg: rgba(220, 38, 38, 0.20);
+      --danger-border: #EF4444;
+      --danger-text: #FECACA;
+      --ok-bg: rgba(34, 197, 94, 0.20);
+      --ok-border: #22C55E;
+      --ok-text: #BBF7D0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      min-height: 100%;
+      background: #051B24;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-grad) fixed;
+      display: flex;
+      justify-content: center;
+      padding: max(48px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom)) 12px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      min-height: calc(100dvh - 32px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    .topbar { display: flex; flex-direction: column; gap: 8px; }
+    .brand { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; width: 100%; }
+    .brand h1 { font-family: Georgia, serif; font-size: 21px; font-weight: 700; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); }
+
+    .balance-label {
+      font-size: 15px; font-weight: 800; color: var(--amber-text);
+      background: transparent; border: none; cursor: pointer; padding: 2px 4px; white-space: nowrap;
+    }
+
+    .top-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+    .icon-btn {
+      background: var(--glass); color: var(--text-main); border: 1px solid var(--border);
+      border-radius: 999px; min-height: 40px; padding: 8px 10px; font-size: 13px;
+      font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .icon-btn.active { background: var(--active-bg); color: var(--active-fg); border-color: var(--active-fg); font-size: 14px; }
+
+    .guide-banner {
+      background: var(--hint-bg); border-left: 3px solid var(--hint-border);
+      border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4;
+    }
+
+    .panel {
+      flex: 1; background: var(--glass); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .panel-body { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .screen-title { font-family: Georgia, serif; font-size: 18px; font-weight: 700; }
+
+    .action-grid { display: flex; flex-direction: column; gap: 12px; }
+    .action-tile {
+      width: 100%; text-align: left; background: var(--glass-strong); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; color: var(--text-main); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .action-tile-main { display: flex; flex-direction: column; gap: 4px; }
+    .action-tile-title { font-family: Georgia, serif; font-size: 16.5px; font-weight: 700; color: var(--amber-text); }
+    .action-tile-sub { font-size: 13px; color: var(--text-muted); line-height: 1.35; }
+    .action-arrow { font-size: 18px; font-weight: 800; color: var(--amber-text); }
+
+    .card {
+      background: var(--glass-strong); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; line-height: 1.45;
+    }
+
+    .os-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .os-btn {
+      min-height: 42px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--glass-input); color: var(--text-main); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .os-btn.active {
+      background: var(--active-bg); color: var(--active-fg); border-color: var(--active-fg); font-size: 14px; font-weight: 800;
+    }
+
+    .turn-badge {
+      align-self: flex-start; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--amber-text); color: var(--amber-text); background: var(--glass-strong);
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 14px; font-weight: 700; color: var(--text-main); line-height: 1.35; }
+    .helper-text { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
+    .text-input {
+      width: 100%; min-height: 42px; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--glass-input);
+      color: var(--text-main); font-size: 14px; font-family: inherit; outline: none;
+    }
+    .text-input:focus { border-color: var(--amber-text); }
+
+    textarea.problem-box {
+      width: 100%; min-height: 112px; padding: 12px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--glass-input);
+      color: var(--text-main); font-size: 14.5px; font-family: inherit; resize: vertical; outline: none;
+    }
+    textarea.problem-box:focus { border-color: var(--amber-text); }
+
+    .problem-box::placeholder { color: var(--text-main); opacity: 0.78; font-weight: 600; }
+    .box-wrap { position: relative; width: 100%; }
+    .box-wrap textarea.problem-box { padding-bottom: 28px; }
+    .box-counter {
+      position: absolute; right: 12px; bottom: 8px;
+      font-size: 12px; font-weight: 700; color: var(--text-muted); pointer-events: none;
+    }
+    .box-counter.low { color: var(--amber-text); }
+
+    .attach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .icon-act {
+      min-height: 44px; padding: 8px 6px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--glass-input); color: var(--text-main);
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+    }
+    .link-help {
+      align-self: flex-start; background: transparent; border: none; color: var(--amber-text);
+      font-size: 12.5px; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 2px 0;
+    }
+    .shot-help-box {
+      background: var(--hint-bg); border-left: 3px solid var(--hint-border);
+      border-radius: 8px; padding: 8px 10px; font-size: 12.5px; line-height: 1.4;
+    }
+
+    .chat-log { display: flex; flex-direction: column; gap: 8px; max-height: 180px; overflow-y: auto; }
+    .msg {
+      padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.45;
+      border: 1px solid var(--border); background: var(--glass-input);
+    }
+    .msg.user { border-color: var(--amber-text); align-self: flex-end; max-width: 90%; }
+    .msg.bot { align-self: flex-start; width: 100%; }
+
+    .reassure { font-size: 13px; font-weight: 700; color: var(--amber-text); text-align: center; }
+
+    .send-btn {
+      width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 12px;
+      border: 1.5px solid var(--active-fg); background: var(--active-bg); color: var(--active-fg);
+      font-size: 16px; font-weight: 800; cursor: pointer;
+    }
+
+    .shot-preview { max-width: 100%; max-height: 140px; border-radius: 10px; border: 1px solid var(--border); object-fit: contain; }
+
+    .guide-card {
+      background: var(--glass-strong); border: 2px solid var(--amber-text);
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .guide-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .guide-title { font-family: Georgia, serif; font-size: 16px; font-weight: 700; }
+    .step-count { font-size: 12px; font-weight: 700; color: var(--text-muted); }
+
+    .avoid-box {
+      background: var(--danger-bg); border: 1.5px solid var(--danger-border);
+      color: var(--danger-text); border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 700;
+    }
+
+    .screen-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #0B1117;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .screen-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .screen-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      color: #94A3B8;
+      font-size: 13px;
+      gap: 6px;
+    }
+    .tap-box {
+      position: absolute;
+      border: 3px solid #FBBF24;
+      border-radius: 10px;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.55), inset 0 0 10px rgba(251, 191, 36, 0.18);
+      pointer-events: none;
+    }
+    .tap-pill {
+      position: absolute;
+      top: -13px;
+      right: 8px;
+      background: #FBBF24;
+      color: #051B24;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .target-box {
+      background: var(--glass-input); border: 2px solid var(--amber-text);
+      border-radius: 10px; padding: 12px; font-size: 14.5px; font-weight: 700; line-height: 1.4;
+    }
+
+    .btn-row { display: flex; gap: 8px; }
+    .btn-row > button { flex: 1; }
+
+    .reason-panel {
+      display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    .reason-label { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+
+    .btn-sec {
+      min-height: 42px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--glass-input); color: var(--text-main); font-size: 13px; font-weight: 700; padding: 8px 10px; cursor: pointer;
+    }
+    .btn-sec:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .btn-ok {
+      min-height: 44px; border-radius: 10px; border: 1.5px solid var(--ok-border);
+      background: var(--ok-bg); color: var(--ok-text); font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .btn-fail {
+      min-height: 44px; border-radius: 10px; border: 1.5px solid var(--danger-border);
+      background: var(--danger-bg); color: var(--danger-text); font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+
+    .bottom-back-bar {
+      display: flex; align-items: center; justify-content: flex-start;
+      padding-top: 10px; border-top: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--active-bg); color: var(--active-fg); border: 1px solid var(--active-fg);
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      z-index: 60; max-width: 90%; text-align: center;
+    }
+  
+    /* === Inline Help Prototype (i icons + Help: On Tap / All Open) === */
+    .info-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--hint-border);
+      background: var(--hint-bg);
+      color: var(--amber-text);
+      font-size: 11px;
+      font-weight: 800;
+      font-style: italic;
+      font-family: Georgia, serif;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      vertical-align: middle;
+      user-select: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .info-dot:hover,
+    .info-dot.open {
+      background: var(--hint-border);
+      color: var(--active-bg);
+      transform: scale(1.06);
+    }
+    .info-dot:focus-visible {
+      outline: 2px solid var(--hint-border);
+      outline-offset: 2px;
+    }
+
+    .help-intro {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--hint-bg);
+      border: 1px solid var(--hint-border);
+      color: var(--text-main);
+      font-size: 12.5px;
+      line-height: 1.38;
+      margin-bottom: 10px;
+    }
+    .help-intro .info-dot {
+      pointer-events: none;
+      width: 18px;
+      height: 18px;
+      font-size: 10px;
+    }
+
+    .help-pop {
+      margin-top: 7px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--hint-bg);
+      border-left: 3px solid var(--hint-border);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 12.5px;
+      line-height: 1.42;
+      text-align: left;
+      animation: popFade 0.14s ease;
+    }
+    .help-pop.hidden { display: none !important; }
+    .help-pop p { margin: 0 0 4px 0; }
+    .help-pop p:last-child { margin-bottom: 0; }
+    .help-pop strong { color: var(--amber-text); font-weight: 700; }
+
+    @keyframes popFade {
+      from { opacity: 0; transform: translateY(-3px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-help-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .label-row > label { margin-bottom: 0; }
+
+    .tile-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .action-tile-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .send-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .send-row .send-btn { flex: 1; width: auto !important; }
+
+    .top-btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .top-btn-group .info-dot {
+      width: 18px;
+      height: 18px;
+      font-size: 10px;
+    }
+
+    .toolbar-pop-slot {
+      margin-bottom: 8px;
+    }
+  
+    /* === v3 Built-in Audio Walkthrough Bar === */
+    .audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      margin: 0 0 10px 0;
+      border-radius: 12px;
+      background: var(--glass-strong);
+      border: 1px solid var(--hint-border);
+      color: var(--text-main);
+    }
+    .audio-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--hint-border);
+      background: var(--hint-border);
+      color: var(--active-bg);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      line-height: 1;
+      padding-left: 2px;
+    }
+    .audio-play-btn.playing {
+      padding-left: 0;
+    }
+    .audio-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .audio-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .audio-sub {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .audio-scrubber {
+      width: 100%;
+      height: 5px;
+      accent-color: var(--hint-border);
+      cursor: pointer;
+    }
+  
+    /* === v3 Synced Guided Audio Tour === */
+    .tour-spot {
+      position: relative;
+      z-index: 5;
+      box-shadow: 0 0 0 2.5px #FBBF24, 0 0 18px rgba(251, 191, 36, 0.55) !important;
+      border-radius: 12px;
+      transition: box-shadow 0.25s ease;
+    }
+    .tour-status {
+      font-size: 10.5px;
+      color: var(--amber-text);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body class="dark-mode">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div>
+          <h1>DS Visual Support</h1>
+          <div class="brand-sub">juswundering · Follow the pictures, not the words</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="guideBtn" class="icon-btn" type="button">Help: On Tap</button>
+        <span class="top-btn-group">
+          <button id="themeBtn" class="icon-btn" type="button">Day Mode</button>
+          <span class="info-dot" role="button" tabindex="0" data-help="help-theme" aria-label="About Day Mode and Night Mode">i</span>
+        </span>
+        <span class="top-btn-group">
+          <button id="balanceTabBtn" class="icon-btn" type="button">Balance</button>
+          <span class="info-dot" role="button" tabindex="0" data-help="help-balanceTop" aria-label="About Balance button">i</span>
+        </span>
+      </div>
+    </header>
+
+    <div class="toolbar-pop-slot">
+      <div id="help-theme" class="help-pop hidden" data-scope="global">
+        <p><strong>What it does:</strong> Switches the app between Deep Teal Night Mode and warm Apricot Day Mode.</p>
+        <p><strong>Why it helps:</strong> Easy to read in bright daylight or dim rooms without straining your eyes.</p>
+      </div>
+      <div id="help-balanceTop" class="help-pop hidden" data-scope="global">
+        <p><strong>What it does:</strong> Jumps straight to Account &amp; Pricing. Tap again to return Home.</p>
+        <p><strong>Why it helps:</strong> Keeps your wallet one tap away without cluttering the Home screen with payment pills.</p>
+      </div>
+    </div>
+
+    <div class="audio-bar" id="audioBar">
+      <button id="audioPlayBtn" class="audio-play-btn" type="button" aria-label="Play audio walkthrough">&#9654;</button>
+      <div class="audio-meta">
+        <div class="audio-title-row">
+          <span>Guided Tour v4 · What it does / Why it helps (4:19)</span>
+          <span class="audio-sub" id="audioTime">0:00 / 4:19</span>
+        </div>
+        <div class="tour-status" id="tourStatus">Audio links to v4_walkthrough.m4a beside this file</div>
+        <input id="audioScrub" class="audio-scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="Audio progress" />
+      </div>
+      <audio id="walkthroughAudio" preload="none" src="v4_walkthrough.m4a"></audio>
+    </div>
+
+    <!-- HOME COVERING PAGE -->
+    <section id="viewHome" class="panel">
+      <div class="panel-body">
+        <div class="help-intro">
+          <span class="info-dot" aria-hidden="true">i</span>
+          <span>Tap any <strong>i</strong> icon to see what it does and why it helps. Use <strong>Help: All Open</strong> at the top to open them all at once.</span>
+        </div>
+
+        <div class="card">
+          <strong>A navigational map for IT support.</strong>
+          <span>We show one clear screen picture at a time with where to tap and what to avoid. You only pay when a solution works.</span>
+        </div>
+
+        <div class="action-grid">
+          <div class="tile-wrap">
+            <button id="goBalanceBtn" class="action-tile" type="button">
+              <div class="action-tile-main">
+                <span class="action-tile-title-row">
+                  <span class="action-tile-title">1. Balance &amp; Pricing Details</span>
+                  <span class="info-dot" role="button" tabindex="0" data-help="help-balanceTile" aria-label="About Balance and Pricing Details">i</span>
+                </span>
+                <span class="action-tile-sub">Check your current balance, flat per-fix prices, and the 3-Strike Guarantee first</span>
+              </div>
+              <span class="action-arrow">→</span>
+            </button>
+            <div id="help-balanceTile" class="help-pop hidden" data-scope="home">
+              <p><strong>What it does:</strong> Opens your wallet balance, per-fix pricing, and the 3-Strike Guarantee page.</p>
+              <p><strong>Why it helps:</strong> Lets you check exact costs and refund rules calmly before you start.</p>
+            </div>
+          </div>
+
+          <div class="tile-wrap">
+            <button id="goChatBtn" class="action-tile" type="button">
+              <div class="action-tile-main">
+                <span class="action-tile-title-row">
+                  <span class="action-tile-title">2. Start a Visual Fix</span>
+                  <span class="info-dot" role="button" tabindex="0" data-help="help-startFix" aria-label="About Start a Visual Fix">i</span>
+                </span>
+                <span class="action-tile-sub">Pick your device, add a screenshot or file if helpful, and describe what is happening</span>
+              </div>
+              <span class="action-arrow">→</span>
+            </button>
+            <div id="help-startFix" class="help-pop hidden" data-scope="home">
+              <p><strong>What it does:</strong> Opens the 1-screen intake form where you pick your device and describe the problem.</p>
+              <p><strong>Why it helps:</strong> Gets you straight into fixing your issue in one tap, with no login hoops.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-sub" style="text-align:center;">
+        Supported now: Win 11 · iPhone · iPad · Mac · Android (Chromebook in Phase 2)
+      </div>
+    </section>
+
+    <!-- 5-STEP INTAKE & FIX VIEW -->
+    <section id="viewChat" class="panel hidden">
+      <div class="panel-body">
+        <h2 class="screen-title">Start a Visual Fix</h2>
+
+        <div class="help-intro">
+          <span class="info-dot" aria-hidden="true">i</span>
+          <span>Tap any <strong>i</strong> icon beside a step for a quick explanation.</span>
+        </div>
+
+        <div class="badge-row">
+          <div class="turn-badge" id="turnBadge">Quick Check · 1 of 3</div>
+          <span class="info-dot" role="button" tabindex="0" data-help="help-badge" aria-label="About Quick Check badge">i</span>
+        </div>
+        <div id="help-badge" class="help-pop hidden" data-scope="chat">
+          <p><strong>What it does:</strong> Shows whether you are in Quick Check (1 to 3) or Specialist Check when a deeper look is needed.</p>
+          <p><strong>Why it helps:</strong> You always know how far along the check is, with no hidden loops.</p>
+        </div>
+
+        <!-- Step 1: Your device -->
+        <div class="field">
+          <div class="label-row"><label>1. Your device</label><span class="info-dot" role="button" tabindex="0" data-help="help-os" aria-label="About Your device">i</span></div>
+          <div class="os-row" id="osRow">
+            <button class="os-btn active" data-os="windows_11" type="button">Win 11</button>
+            <button class="os-btn" data-os="ios" type="button">iPhone</button>
+            <button class="os-btn" data-os="ipados" type="button">iPad</button>
+            <button class="os-btn" data-os="macos" type="button">Mac</button>
+            <button class="os-btn" data-os="android" type="button">Android</button>
+          </div>
+          <div id="ipadNotice" class="shot-help-box hidden">25 iPad fixes plus 25 shared iPhone fixes available (50 solutions total).</div>
+          <div id="help-os" class="help-pop hidden" data-scope="chat">
+            <p><strong>What it does:</strong> Picks Win 11, iPhone, iPad, Mac, or Android. Picking iPad also unlocks 25 shared iPhone fixes (50 total).</p>
+            <p><strong>Why it helps:</strong> Matches you to the exact menus on your device so you never read wrong steps.</p>
+          </div>
+        </div>
+
+        <!-- Step 2: OS version (optional) -->
+        <div class="field">
+          <div class="label-row"><label for="osVersionInput">2. OS version (optional)</label><span class="info-dot" role="button" tabindex="0" data-help="help-osVer" aria-label="About OS version">i</span></div>
+          <input id="osVersionInput" class="text-input" type="text" maxlength="48" placeholder="Type it here if you know it" />
+          <div id="help-osVer" class="help-pop hidden" data-scope="chat">
+            <p><strong>What it does:</strong> Lets you add your software version number if you know it (up to 48 characters).</p>
+            <p><strong>Why it helps:</strong> Pinpoints menu differences, and you can skip it safely if you are not sure.</p>
+          </div>
+        </div>
+
+        <!-- Step 3: Your screen (conditional screenshot) -->
+        <div class="field">
+          <div class="label-row"><label>3. Your screen</label><span class="info-dot" role="button" tabindex="0" data-help="help-screen" aria-label="About Your screen">i</span></div>
+          <div class="helper-text">If you see an error, a stuck menu, or something wrong on screen, add a screenshot. Not sure how? We will show you—it's simple.</div>
+          <button id="shotHelpBtn" class="link-help" type="button">How to take a screenshot</button>
+          <div id="shotHelpBox" class="shot-help-box hidden"></div>
+          <div class="attach-grid">
+            <label class="icon-act">
+              Photo Library<input id="photoLibInput" type="file" accept="image/*" class="hidden" />
+            </label>
+            <label class="icon-act">
+              Select a File<input id="fileInput" type="file" accept="image/*,.pdf,.txt" class="hidden" />
+            </label>
+            <label class="icon-act">
+              Camera<input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+            </label>
+          </div>
+          <img id="shotPreview" class="shot-preview hidden" alt="Uploaded screenshot preview" />
+          <div id="help-screen" class="help-pop hidden" data-scope="chat">
+            <p><strong>What it does:</strong> Adds a photo via Photo Library, Select a File (image, PDF, or text), or Camera. "How to take a screenshot" shows the shortcut for your device.</p>
+            <p><strong>Why it helps:</strong> Showing the exact screen beats guessing what to call a menu. Uploads auto-blur sensitive details and delete after 24 hours.</p>
+          </div>
+        </div>
+
+        <!-- Step 4: Already tried (optional) -->
+        <div class="field">
+          <div class="label-row"><label for="triedInput">4. Already tried (optional)</label><span class="info-dot" role="button" tabindex="0" data-help="help-tried" aria-label="About Already tried">i</span></div>
+          <input id="triedInput" class="text-input" type="text" maxlength="120" placeholder="Type any steps you already tested" />
+          <div id="help-tried" class="help-pop hidden" data-scope="chat">
+            <p><strong>What it does:</strong> Saves up to 120 characters of steps you already tested.</p>
+            <p><strong>Why it helps:</strong> Stops the app from wasting your time telling you to repeat the same fix.</p>
+          </div>
+        </div>
+
+        <!-- Step 5: Welcoming 512-character box -->
+        <div class="field">
+          <div class="label-row"><label for="chatInput">5. It would be very helpful for you to describe in your own words what is happening (<span id="charCount">0</span> / 512)</label><span class="info-dot" role="button" tabindex="0" data-help="help-box" aria-label="About the problem description box">i</span></div>
+          <div class="helper-text">Use the 512-character box to share this—say anything you want. All skill levels are welcome.</div>
+          <div class="box-wrap">
+            <textarea id="chatInput" class="problem-box" maxlength="512" placeholder="Tap here to type or use your keyboard mic"></textarea>
+            <span id="charLeft" class="box-counter">512 left</span>
+          </div>
+          <div id="help-box" class="help-pop hidden" data-scope="chat">
+            <p><strong>What it does:</strong> Takes plain text or keyboard dictation up to 512 characters, with a live counter (turns amber at 50 or fewer).</p>
+            <p><strong>Why it helps:</strong> Describe the problem in everyday words — no jargon or special prompt skills needed.</p>
+          </div>
+        </div>
+
+        <div class="reassure">You only pay when a solution works.</div>
+
+        <div class="btn-row">
+          <div class="send-row">
+            <button id="sendBtn" class="send-btn" type="button">Send</button>
+            <span class="info-dot" role="button" tabindex="0" data-help="help-send" aria-label="About Send button">i</span>
+          </div>
+        </div>
+        <div id="help-send" class="help-pop hidden" data-scope="chat">
+          <p><strong>What it does:</strong> Checks the verified fix library first. If no quick match exists (or you attached a screenshot), it runs a deeper check.</p>
+          <p><strong>Why it helps:</strong> Gives you the fastest verified answer first without asking twice.</p>
+        </div>
+
+        <div class="chat-log hidden" id="chatLog"></div>
+
+        <div id="guideArea" class="hidden"></div>
+      </div>
+
+      <div class="bottom-back-bar">
+        <button class="icon-btn back-home" type="button">← Home</button>
+      </div>
+    </section>
+
+    <!-- BALANCE & PRICING -->
+    <section id="viewBalance" class="panel hidden">
+      <div class="panel-body">
+        <h2 class="screen-title">Account &amp; Pricing</h2>
+
+        <div class="help-intro">
+          <span class="info-dot" aria-hidden="true">i</span>
+          <span>Tap any <strong>i</strong> icon below to see how pricing and refunds protect you.</span>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="balance-label" id="balanceBig" style="font-size:22px;padding:0;">$25.00</div>
+            <span class="info-dot" role="button" tabindex="0" data-help="help-wallet" aria-label="About Prepaid wallet">i</span>
+          </div>
+          <span>Prepaid wallet · Annual rollover active</span>
+          <div id="help-wallet" class="help-pop hidden" data-scope="balance">
+            <p><strong>What it does:</strong> Shows your remaining credit. Unused balance rolls over automatically all year.</p>
+            <p><strong>Why it helps:</strong> No monthly subscription ticking away when nothing is broken.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <strong>Tier 1 Instant Fix: $0.75</strong>
+            <span class="info-dot" role="button" tabindex="0" data-help="help-tier1" aria-label="About Tier 1 pricing">i</span>
+          </div>
+          <span>Verified step-by-step fix. If it does not work, tap Did not fix it? for an instant $0.75 credit back.</span>
+          <div id="help-tier1" class="help-pop hidden" data-scope="balance">
+            <p><strong>What it does:</strong> Deducts $0.75 when a verified fix is shown, with an instant credit-back if it does not work.</p>
+            <p><strong>Why it helps:</strong> One low, flat price — the exact same rate for individuals and businesses alike.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <strong>Tier 2 Deep Research: $1.25</strong>
+            <span class="info-dot" role="button" tabindex="0" data-help="help-tier2" aria-label="About Tier 2 pricing">i</span>
+          </div>
+          <span>Used only if Tier 1 cannot match your issue. You pay $1.25 only if solved ($0 if unsolved).</span>
+          <div id="help-tier2" class="help-pop hidden" data-scope="balance">
+            <p><strong>What it does:</strong> Runs only when Tier 1 has no match. Charges $1.25 only when you confirm Fixed it ($0 if unsolved).</p>
+            <p><strong>Why it helps:</strong> Safe way to tackle rarer problems with zero financial risk if it fails.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <strong>Fair-Use &amp; 3-Strike Guarantee</strong>
+            <span class="info-dot" role="button" tabindex="0" data-help="help-fair" aria-label="About Fair-Use and 3-Strike Guarantee">i</span>
+          </div>
+          <span>Up to 2 instant credit-backs per 30 days, 1 refund per issue. If 3 fixes in a row do not work, we stop and refund your unused balance.</span>
+          <div id="help-fair" class="help-pop hidden" data-scope="balance">
+            <p><strong>What it does:</strong> Allows up to 2 instant credit-backs per 30 days and 1 refund per issue. After 3 unsolved fixes in a row, the app pauses and refunds your unused balance.</p>
+            <p><strong>Why it helps:</strong> Honest protection for both sides — no human escalation loops, and if it is not the right fit, you get your unused money back cleanly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-back-bar">
+        <button class="icon-btn back-home" type="button">← Home</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    // Live Supabase Config
+    const SUPABASE_URL = "https://jfnheqdzthuzcutpasiq.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_r1IJPNZAC7abQFELQ-YPIA_P8Nf2oF7";
+    const BUCKET_URL = SUPABASE_URL + "/storage/v1/object/public/base-screens/";
+    const EDGE_FUNCTION_URL = SUPABASE_URL + "/functions/v1/ds-visual-gatekeeper";
+
+    const FALLBACK_ISSUES = [
+      {os:"windows_11",n:1,t:"Wi-Fi Connected With No Internet",trap:"Do not reset the whole PC; check Airplane Mode, VPN, and router band (2.4 vs 5 GHz) first.",tags:["windows 11","wifi","no internet","connection drop"],img:"DS_Win11_WiFi.jpg",box:{x:6,y:22,w:88,h:10,label:"Wi-Fi Properties"},step:"Check Wi-Fi status and open Network Properties."},
+      {os:"windows_11",n:3,t:"Printer Shows Offline",trap:"Avoid deleting the printer first; uncheck Use Printer Offline and verify 2.4 GHz Wi-Fi.",tags:["windows 11","printer offline","print queue","wifi"],img:"DS_Win11_Printers.jpg",box:{x:6,y:30,w:88,h:12,label:"Select Printer"},step:"Tap your printer and uncheck Use Printer Offline."},
+      {os:"windows_11",n:4,t:"Bluetooth Device Will Not Pair",trap:"Do not skip checking Quick Settings Bluetooth toggle or physical laptop switch.",tags:["windows 11","bluetooth","pairing","wireless"],img:"DS_Win11_Bluetooth.jpg",box:{x:6,y:28,w:88,h:7,label:"Add device"},step:"Turn Bluetooth ON and tap + Add device."},
+      {os:"windows_11",n:7,t:"No Sound After Windows Update",trap:"Windows updates often switch default output to a monitor or HDMI port.",tags:["windows 11","no sound","audio","after update"],img:"DS_Win11_Sound.jpg",box:{x:6,y:29,w:88,h:9,label:"Choose Output"},step:"Select Speakers instead of monitor/HDMI output."},
+      {os:"windows_11",n:22,t:"Battery Draining Fast / Energy Saver",trap:"Check Settings > System > Power & battery and background startup apps first.",tags:["windows 11","battery drain","energy saver","power"],img:"DS_Win11_Battery.jpg",box:{x:6,y:32,w:88,h:12,label:"Energy Saver"},step:"Turn on Energy saver and check top battery apps."},
+      {os:"ios",n:1,t:"iPhone Wi-Fi Connected With No Internet",trap:"Check Airplane Mode, Connectivity Assist, and active VPNs before resetting network settings.",tags:["iphone","ios","ipad","wifi","no internet"],img:"DS_iOS_WiFi.jpg",box:{x:6,y:20,w:88,h:9,label:"Wi-Fi Toggle"},step:"Check Airplane Mode and VPN, then reconnect Wi-Fi."},
+      {os:"ios",n:14,t:"iCloud Storage Full Alert",trap:"Check old device backups or large Messages attachments before buying more storage.",tags:["iphone","ipad","icloud full","storage","backup"],img:"DS_iOS_Storage.jpg",box:{x:6,y:40,w:88,h:12,label:"Review Storage"},step:"Check old backups and Messages before buying storage."},
+      {os:"ios",n:20,t:"Rapid Battery Drain After iOS Update",trap:"Wait 48 hours for background indexing to finish before replacing the battery.",tags:["iphone","ipad","battery drain","ios update","heat"],img:"DS_iOS_Battery.jpg",box:{x:6,y:36,w:88,h:14,label:"Battery Usage"},step:"Wait 48 hours after update for background indexing."},
+      {os:"ios",n:24,t:"Clear Browser Cache on iPhone Safari",trap:"Look under Settings > Apps > Safari (not inside Safari) for Clear History and Website Data.",tags:["iphone","ipad","safari","clear cache","cookies"],img:"DS_iOS_Safari.jpg",box:{x:4,y:84,w:92,h:7,label:"Clear History and Website Data"},step:"Tap Clear History and Website Data."},
+      {os:"macos",n:1,t:"Mac Wi-Fi Connected With No Internet",trap:"Examine the VPN, date and time, and router frequency band before resetting network settings.",tags:["macos","wifi","no internet","connection"],img:"DS_macOS_WiFi.jpg",box:{x:6,y:22,w:88,h:10,label:"Wi-Fi Details"},step:"Check VPN, date/time, and router band before resetting."},
+      {os:"macos",n:5,t:"Wireless Printer Not Found or Offline",trap:"Stop the VPN and make sure the Mac and printer use the same Wi-Fi network.",tags:["macos","printer","airprint","offline"],img:"DS_macOS_Printers.jpg",box:{x:6,y:28,w:88,h:12,label:"Printer Status"},step:"Turn off VPN and verify Mac and printer share Wi-Fi."},
+      {os:"macos",n:19,t:"External Drive Not Showing or Read-Only",trap:"Inspect the USB-C cable and run Disk Utility > First Aid before formatting the drive.",tags:["macos","external drive","disk utility","first aid"],img:"DS_macOS_DiskUtility.jpg",box:{x:8,y:44,w:40,h:7,label:"Run First Aid"},step:"Check USB-C cable, then click Run First Aid."},
+      {os:"android",n:1,t:"Android Wi-Fi Connected With No Internet",trap:"Turn Airplane Mode on and off for 10 seconds, then tap Internet > Reset before forgetting networks.",tags:["android","wifi","no internet","connection"],img:"DS_Android_WiFi.jpg",box:{x:6,y:20,w:88,h:10,label:"Reset Internet"},step:"Toggle Airplane Mode 10s, then tap Internet > Reset."},
+      {os:"android",n:9,t:"Installed App Crashes or Will Not Open",trap:"Select Force stop and Clear cache; avoid Clear storage unless you want to sign in again.",tags:["android","app crash","force stop","clear cache"],img:"DS_Android_Apps.jpg",box:{x:66,y:36,w:29,h:7,label:"Force Stop"},step:"Tap Force stop, then Storage & cache > Clear cache."},
+      {os:"android",n:18,t:"Rapid Battery Drain Overnight",trap:"Enable Battery Saver and check if weak mobile signal or location scanning drains power.",tags:["android","battery drain","battery saver","power"],img:"DS_Android_Battery.jpg",box:{x:6,y:42,w:88,h:10,label:"Battery Saver"},step:"Turn Battery Saver ON and check Battery usage."}
+    ];
+
+    const SCREENSHOT_HELP = {
+      windows_11: "Win 11: Press Windows key + Shift + S, or use the Snipping Tool.",
+      ios: "iPhone: Press Side button + Volume Up at the same time.",
+      ipados: "iPad: Press Top button + Volume Up (or Top + Home button).",
+      macos: "Mac: Press Command + Shift + 4, then drag across the screen.",
+      android: "Android: Press Power + Volume Down at the same time."
+    };
+
+    let liveIssues = [];
+    const OS_LABEL = { windows_11: "Win 11", ios: "iPhone", ipados: "iPad", macos: "Mac", android: "Android" };
+    const state = {
+      view: "home", os: "windows_11", turn: 1, tier: "gatekeeper",
+      balanceCents: 2500, lastChargeCents: 0, activeIssue: null,
+      isProvisional: false, guideOn: false, hasScreenshot: false,
+      refundsLast30Days: 0, refundedIssueKeys: new Set(), consecutiveFails: 0,
+      fitHalted: false, lastPacket: null, screenshotDataUrl: ""
+    };
+    const $ = (id) => document.getElementById(id);
+
+    async function loadLiveIssues() {
+      if (!SUPABASE_ANON_KEY) return;
+      try {
+        const res = await fetch(SUPABASE_URL + "/rest/v1/issues_library?select=os,issue_number,title,avoid_trap,tags,steps&status=eq.verified", {
+          headers: SUPABASE_ANON_KEY.startsWith("sb_publishable_") ? { apikey: SUPABASE_ANON_KEY } : { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0) {
+          liveIssues = rows.map((r) => {
+            const s0 = (Array.isArray(r.steps) && r.steps[0]) ? r.steps[0] : {};
+            return {
+              os: r.os, n: r.issue_number, t: r.title, trap: r.avoid_trap, tags: r.tags || [],
+              img: s0.image_file || "", box: s0.tap_box || {x:6,y:30,w:88,h:10,label:"Tap Here"},
+              step: s0.instruction || ("Open " + (OS_LABEL[r.os] || "Device") + " Settings and follow the amber box.")
+            };
+          });
+        }
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+
+    function saveWallet() {
+      $("balanceBig").textContent = "$" + (state.balanceCents / 100).toFixed(2);
+    }
+
+    function applyGuideUI() {
+      const gBtn = $("guideBtn");
+      gBtn.textContent = state.guideOn ? "Help: All Open" : "Help: On Tap";
+      gBtn.classList.toggle("active", state.guideOn);
+      document.querySelectorAll(".help-pop").forEach((pop) => {
+        if (state.guideOn) {
+          pop.classList.remove("hidden");
+        } else {
+          pop.classList.add("hidden");
+        }
+      });
+      document.querySelectorAll(".info-dot[data-help]").forEach((dot) => {
+        dot.classList.toggle("open", state.guideOn);
+      });
+    }
+
+    function toggleSingleHelp(dot) {
+      const targetId = dot.getAttribute("data-help");
+      const pop = targetId ? document.getElementById(targetId) : null;
+      if (!pop) return;
+      const isHidden = pop.classList.contains("hidden");
+      if (!state.guideOn) {
+        // Close any other open single pop-down so iPhone stays uncluttered
+        document.querySelectorAll(".help-pop").forEach((p) => p.classList.add("hidden"));
+        document.querySelectorAll(".info-dot[data-help]").forEach((d) => d.classList.remove("open"));
+      }
+      pop.classList.toggle("hidden", !isHidden);
+      dot.classList.toggle("open", isHidden);
+    }
+
+    document.querySelectorAll(".info-dot[data-help]").forEach((dot) => {
+      dot.addEventListener("click", (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        toggleSingleHelp(dot);
+      });
+      dot.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.stopPropagation();
+          e.preventDefault();
+          toggleSingleHelp(dot);
+        }
+      });
+    });
+
+    // Tapping outside closes a single open pop-down when in Help: On Tap mode
+    document.addEventListener("click", (e) => {
+      if (state.guideOn) return;
+      if (e.target.closest(".info-dot[data-help]") || e.target.closest(".help-pop")) return;
+      document.querySelectorAll(".help-pop").forEach((p) => p.classList.add("hidden"));
+      document.querySelectorAll(".info-dot[data-help]").forEach((d) => d.classList.remove("open"));
+    });
+
+    function switchView(v) {
+      state.view = v;
+      $("viewHome").classList.toggle("hidden", v !== "home");
+      $("viewChat").classList.toggle("hidden", v !== "chat");
+      $("viewBalance").classList.toggle("hidden", v !== "balance");
+      $("balanceTabBtn").classList.toggle("active", v === "balance");
+      applyGuideUI();
+    }
+
+    function addMsg(text, who) {
+      $("chatLog").classList.remove("hidden");
+      const d = document.createElement("div");
+      d.className = "msg " + who;
+      d.textContent = text;
+      $("chatLog").appendChild(d);
+      $("chatLog").scrollTop = $("chatLog").scrollHeight;
+    }
+
+    function updateBadge() {
+      $("turnBadge").textContent = state.tier === "gatekeeper"
+        ? "Quick Check · " + state.turn + " of 3"
+        : "Specialist Check · " + (state.turn - 3) + " of 3";
+    }
+
+    function buildGatekeeperPacket(userText) {
+      const meta = {
+        os: state.os,
+        os_version: $("osVersionInput").value.trim() || null,
+        already_tried: $("triedInput").value.trim() || null,
+        has_screenshot: state.hasScreenshot
+      };
+      const tagStr = `[OS:${meta.os}${meta.os_version ? "|Ver:" + meta.os_version : ""}${meta.already_tried ? "|Tried:" + meta.already_tried : ""}${meta.has_screenshot ? "|Screen:Yes" : ""}]`;
+      if (userText.length < 512) {
+        const room = 512 - userText.length - 1;
+        const enriched = room > 10 ? (userText + " " + tagStr.slice(0, room)) : userText;
+        return { packetText: enriched, metadata: meta };
+      }
+      return { packetText: userText, metadata: meta };
+    }
+
+    function matchIssue(query) {
+      const pool = liveIssues.length > 0 ? liveIssues : FALLBACK_ISSUES;
+      const q = query.toLowerCase();
+      const words = q.split(/[^a-z0-9]+/).filter((w) => w.length >= 2);
+      const targetOs = state.os;
+      const fallbackOs = targetOs === "ipados" ? "ios" : targetOs;
+
+      let best = null, bestScore = 0;
+      for (const item of pool) {
+        if (item.os !== targetOs && item.os !== fallbackOs) continue;
+        let score = item.os === targetOs ? 1 : 0;
+        const title = item.t.toLowerCase();
+        for (const w of words) {
+          if (title.includes(w)) score += 3;
+          if ((item.tags || []).some((t) => t.includes(w) || w.includes(t))) score += 2;
+        }
+        if (score > bestScore) { bestScore = score; best = item; }
+      }
+      return bestScore >= 2 ? best : null;
+    }
+
+    function processNotFixed(reason) {
+      const issue = state.activeIssue;
+      const issueKey = issue ? (issue.os + "_" + issue.n) : "unknown";
+      state.consecutiveFails++;
+
+      if (state.lastChargeCents > 0 && !state.isProvisional) {
+        if (state.refundedIssueKeys.has(issueKey)) {
+          showToast("This issue already received a credit-back");
+        } else if (state.refundsLast30Days >= 2) {
+          showToast("Credit request queued for quick review");
+        } else {
+          state.balanceCents += state.lastChargeCents;
+          state.refundsLast30Days++;
+          state.refundedIssueKeys.add(issueKey);
+          saveWallet();
+          showToast("Instant $0.75 credit back applied");
+        }
+        state.lastChargeCents = 0;
+      }
+
+      state.activeIssue = null;
+      renderGuide();
+
+      if (state.consecutiveFails >= 3) {
+        state.fitHalted = true;
+        addMsg("3 fixes in a row did not work (" + reason + "). Clearly DS Visual is not the right fit here. Your unused wallet balance will be refunded.", "bot");
+        return;
+      }
+
+      if (state.turn < 3) {
+        state.turn++;
+        updateBadge();
+        addMsg("Noted (" + reason + "). Share one more detail or attach a screenshot so we can narrow it down.", "bot");
+      } else {
+        state.tier = "senior";
+        state.turn = 4;
+        updateBadge();
+        addMsg("Moving to Specialist Check ($1.25 only if solved, $0 if unsolved).", "bot");
+      }
+    }
+
+    function renderGuide() {
+      const area = $("guideArea");
+      if (!state.activeIssue) {
+        area.classList.add("hidden");
+        area.innerHTML = "";
+        return;
+      }
+      const issue = state.activeIssue;
+      const b = issue.box || {x:6,y:30,w:88,h:10,label:"TAP HERE"};
+      const imgUrl = issue.customImg ? issue.customImg : (issue.img ? (BUCKET_URL + issue.img) : "");
+
+      area.classList.remove("hidden");
+      area.innerHTML = `
+        <div class="guide-card">
+          <div class="guide-head">
+            <div class="guide-title">${OS_LABEL[state.os]} · ${issue.t}</div>
+            <div class="step-count">Step 1 of 1</div>
+          </div>
+          <div class="avoid-box">AVOID: ${issue.trap}</div>
+          <div class="screen-stage">
+            <div class="screen-fallback" id="stageFallback">
+              <strong>${issue.img || "Base Screen"}</strong>
+              <span>Image loads automatically from Supabase base-screens.</span>
+            </div>
+            ${imgUrl ? `<img src="${imgUrl}" alt="${issue.t}" onerror="this.style.display='none'" onload="document.getElementById('stageFallback').style.display='none'" />` : ""}
+            <div class="tap-box" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;">
+              <span class="tap-pill">${b.label || "TAP HERE"}</span>
+            </div>
+          </div>
+          <div class="target-box">${issue.step}</div>
+          <div class="btn-row">
+            <button id="fixedBtn" class="btn-ok" type="button">Fixed it</button>
+            <button id="notFixedBtn" class="btn-fail" type="button">Did not fix it?</button>
+          </div>
+          <div id="reasonPanel" class="reason-panel hidden">
+            <div class="reason-label">Tap 1 reason for instant credit-back:</div>
+            <div class="btn-row">
+              <button id="reasonScreenBtn" class="btn-sec" type="button">Screen looked different</button>
+              <button id="reasonBrokenBtn" class="btn-sec" type="button">Still broken after steps</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      $("fixedBtn").onclick = () => {
+        state.consecutiveFails = 0;
+        if (state.isProvisional && state.balanceCents >= 125) {
+          state.balanceCents -= 125;
+          saveWallet();
+          addMsg("Solved! $1.25 charged for Deep Research.", "bot");
+        } else {
+          addMsg("Solved! Thank you for confirming.", "bot");
+        }
+        state.activeIssue = null;
+        state.lastChargeCents = 0;
+        renderGuide();
+      };
+
+      $("notFixedBtn").onclick = () => {
+        $("reasonPanel").classList.remove("hidden");
+      };
+      $("reasonScreenBtn").onclick = () => processNotFixed("Screen looked different");
+      $("reasonBrokenBtn").onclick = () => processNotFixed("Still broken after steps");
+    }
+
+    async function callGatekeeperBackend(packet) {
+      try {
+        const res = await fetch(EDGE_FUNCTION_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_ANON_KEY
+          },
+          body: JSON.stringify({
+            packetText: packet.packetText,
+            metadata: packet.metadata,
+            screenshotBase64: state.screenshotDataUrl || null,
+            turn: state.turn
+          })
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data && data.ok ? data.result : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function handleSend() {
+      if (state.fitHalted) {
+        showToast("Session paused after 3 unsolved fixes");
+        return;
+      }
+      const val = $("chatInput").value.trim();
+      if (!val && !state.hasScreenshot) { showToast("Please describe what is happening first"); return; }
+
+      const displayText = val || "(Screenshot attached)";
+      state.lastPacket = buildGatekeeperPacket(val);
+      $("chatInput").value = "";
+      $("charCount").textContent = "0";
+      $("charLeft").textContent = "512 left";
+      $("charLeft").classList.remove("low");
+      addMsg(displayText, "user");
+
+      // Fast local keyword path when no screenshot is attached
+      const found = !state.hasScreenshot ? matchIssue(val) : null;
+      if (found) {
+        if (state.balanceCents >= 75 && state.lastChargeCents === 0) {
+          state.balanceCents -= 75;
+          state.lastChargeCents = 75;
+          saveWallet();
+        }
+        state.activeIssue = found;
+        state.isProvisional = false;
+        addMsg("Matched: " + found.t + " ($0.75 held; instant credit back if not fixed).", "bot");
+        renderGuide();
+        return;
+      }
+
+      // Live Gemini Gatekeeper relay for freeform queries & screenshots
+      $("sendBtn").disabled = true;
+      $("sendBtn").textContent = "Checking...";
+      const ai = await callGatekeeperBackend(state.lastPacket);
+      $("sendBtn").disabled = false;
+      $("sendBtn").textContent = "Send";
+
+      if (ai) {
+        if (ai.mode === "matched" && ai.matched_issue_number) {
+          const pool = liveIssues.length > 0 ? liveIssues : FALLBACK_ISSUES;
+          const dbMatch = pool.find((x) => x.os === (ai.matched_os || state.os) && x.n === ai.matched_issue_number);
+          if (dbMatch) {
+            if (state.balanceCents >= 75 && state.lastChargeCents === 0) {
+              state.balanceCents -= 75;
+              state.lastChargeCents = 75;
+              saveWallet();
+            }
+            state.activeIssue = dbMatch;
+            state.isProvisional = false;
+            addMsg("Matched: " + dbMatch.t + " ($0.75 held; instant credit back if not fixed).", "bot");
+            renderGuide();
+            return;
+          }
+        }
+        if (ai.mode === "clarify" && ai.clarify_question) {
+          state.turn = Math.min(3, state.turn + 1);
+          updateBadge();
+          addMsg(ai.clarify_question, "bot");
+          return;
+        }
+        if (ai.mode === "freeform" && ai.step) {
+          state.tier = "senior";
+          state.turn = Math.min(6, state.turn + 1);
+          updateBadge();
+          state.activeIssue = {
+            os: state.os,
+            n: 0,
+            t: ai.title || "Live Freeform Guide",
+            trap: ai.avoid_trap || "Double-check the menu name on your screen before tapping.",
+            customImg: state.screenshotDataUrl || "",
+            img: "",
+            box: { x: 8, y: 25, w: 84, h: 12, label: ai.tap_hint || "FOLLOW STEP" },
+            step: ai.step
+          };
+          state.isProvisional = true;
+          addMsg("Live guide ready ($1.25 only if solved, $0 if unsolved).", "bot");
+          renderGuide();
+          return;
+        }
+      }
+
+      // Graceful offline/un-deployed fallback
+      if (state.turn < 3) {
+        state.turn++;
+        updateBadge();
+        addMsg(
+          state.hasScreenshot
+            ? "Freeform query noted with your screenshot. Add one more clue or tap Send again for Specialist Check."
+            : "This looks outside the core 125 fixes. Add a screenshot if helpful, or give one more clue.",
+          "bot"
+        );
+      } else {
+        state.tier = "senior";
+        state.turn = Math.min(6, state.turn + 1);
+        updateBadge();
+        const pool = liveIssues.length > 0 ? liveIssues : FALLBACK_ISSUES;
+        const fallbackOs = state.os === "ipados" ? "ios" : state.os;
+        state.activeIssue = pool.find((x) => x.os === state.os || x.os === fallbackOs) || pool[0];
+        state.isProvisional = true;
+        addMsg("Specialist Check ready ($1.25 only if solved, $0 if unsolved).", "bot");
+        renderGuide();
+      }
+    }
+
+    function handleAttachment(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      state.hasScreenshot = true;
+      const r = new FileReader();
+      r.onload = () => {
+        state.screenshotDataUrl = r.result;
+        $("shotPreview").src = r.result;
+        $("shotPreview").classList.remove("hidden");
+        addMsg("Screen attached. Describe what is happening and tap Send.", "bot");
+      };
+      r.readAsDataURL(file);
+    }
+
+    $("goChatBtn").onclick = () => switchView("chat");
+    $("goBalanceBtn").onclick = () => switchView("balance");
+    $("balanceTabBtn").onclick = () => switchView(state.view === "balance" ? "home" : "balance");
+    document.querySelectorAll(".back-home").forEach((b) => { b.onclick = () => switchView("home"); });
+
+    $("guideBtn").onclick = () => { state.guideOn = !state.guideOn; applyGuideUI(); };
+    $("themeBtn").onclick = () => {
+      const dark = document.body.classList.toggle("dark-mode");
+      $("themeBtn").textContent = dark ? "Day Mode" : "Night Mode";
+    };
+
+    $("shotHelpBtn").onclick = () => {
+      const box = $("shotHelpBox");
+      box.textContent = SCREENSHOT_HELP[state.os] || SCREENSHOT_HELP.windows_11;
+      box.classList.toggle("hidden");
+    };
+
+    $("osRow").querySelectorAll(".os-btn").forEach((b) => {
+      b.onclick = () => {
+        $("osRow").querySelectorAll(".os-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        state.os = b.dataset.os;
+        $("ipadNotice").classList.toggle("hidden", state.os !== "ipados");
+        if (!$("shotHelpBox").classList.contains("hidden")) {
+          $("shotHelpBox").textContent = SCREENSHOT_HELP[state.os] || SCREENSHOT_HELP.windows_11;
+        }
+        state.activeIssue = null;
+        renderGuide();
+      };
+    });
+
+    $("sendBtn").onclick = handleSend;
+    $("chatInput").oninput = (e) => {
+      const len = e.target.value.length;
+      const left = 512 - len;
+      $("charCount").textContent = String(len);
+      $("charLeft").textContent = left + " left";
+      $("charLeft").classList.toggle("low", left <= 50);
+    };
+    $("chatInput").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); handleSend(); } };
+
+    $("photoLibInput").onchange = handleAttachment;
+    $("fileInput").onchange = handleAttachment;
+    $("cameraInput").onchange = handleAttachment;
+
+    saveWallet();
+    updateBadge();
+    applyGuideUI();
+    loadLiveIssues();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    // === v3 Synced Guided Audio Tour Controls ===
+    (function() {
+      const audio = $("walkthroughAudio");
+      const playBtn = $("audioPlayBtn");
+      const scrub = $("audioScrub");
+      const timeEl = $("audioTime");
+      const statusEl = $("tourStatus");
+      if (!audio || !playBtn || !scrub || !timeEl) return;
+
+      let lastCueIdx = -1;
+      let userPaused = false;
+      let tourDriving = false;
+
+      function fmt(sec) {
+        if (!isFinite(sec) || sec < 0) return "0:00";
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return m + ":" + (s < 10 ? "0" + s : s);
+      }
+
+      function clearSpots() {
+        document.querySelectorAll(".tour-spot").forEach((el) => el.classList.remove("tour-spot"));
+      }
+
+      function closeAllPops() {
+        state.guideOn = false;
+        applyGuideUI();
+      }
+
+      function spotAndOpen(targetSel, popId) {
+        clearSpots();
+        closeAllPops();
+        if (popId) {
+          const pop = document.getElementById(popId);
+          if (pop) {
+            pop.classList.remove("hidden");
+            const dot = document.querySelector('.info-dot[data-help="' + popId + '"]');
+            if (dot) dot.classList.add("open");
+          }
+        }
+        if (targetSel) {
+          const el = document.querySelector(targetSel);
+          if (el) {
+            el.classList.add("tour-spot");
+            try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+          }
+        }
+      }
+
+      function setTheme(dark) {
+        document.body.classList.toggle("dark-mode", dark);
+        $("themeBtn").textContent = dark ? "Day Mode" : "Night Mode";
+      }
+
+      function selectOsQuiet(osKey) {
+        const row = $("osRow");
+        if (!row) return;
+        row.querySelectorAll(".os-btn").forEach((x) => {
+          x.classList.toggle("active", x.dataset.os === osKey);
+        });
+        state.os = osKey;
+        $("ipadNotice").classList.toggle("hidden", osKey !== "ipados");
+      }
+
+      // Timed cues aligned to natural speech pauses in v3_ds_visual_walkthrough_audio.wav (163.23s)
+      const CUES = [
+        { t: 0.0,   label: "Home · Welcome (Charon = What · Claire = Why)", run: () => { tourDriving = true; setTheme(true); switchView("home"); closeAllPops(); clearSpots(); } },
+        { t: 15.4,  label: "Top Bar · 3 Quiet Controls", run: () => { switchView("home"); spotAndOpen(".top-actions", null); } },
+        { t: 24.4,  label: "Inline i-Icons · Help: On Tap", run: () => { switchView("home"); spotAndOpen("#goBalanceBtn", "help-balanceTile"); } },
+        { t: 37.4,  label: "Help: All Open · Expand Everything", run: () => { switchView("home"); clearSpots(); state.guideOn = true; applyGuideUI(); $("guideBtn").classList.add("tour-spot"); } },
+        { t: 47.3,  label: "Theme · Apricot Day Mode", run: () => { closeAllPops(); setTheme(false); spotAndOpen("#themeBtn", "help-theme"); } },
+        { t: 53.6,  label: "Theme · Deep Teal Night Mode", run: () => { setTheme(true); spotAndOpen("#themeBtn", "help-theme"); } },
+        { t: 60.1,  label: "Home · 1. Balance & Pricing Details First", run: () => { switchView("home"); spotAndOpen("#goBalanceBtn", "help-balanceTile"); } },
+        { t: 71.2,  label: "Balance · $25.00 Prepaid Wallet", run: () => { switchView("balance"); spotAndOpen("#balanceBig", "help-wallet"); } },
+        { t: 86.2,  label: "Pricing · Tier 1 Instant Fix ($0.75)", run: () => { switchView("balance"); spotAndOpen("#help-tier1", "help-tier1"); } },
+        { t: 101.7, label: "Pricing · Tier 2 Deep Research ($1.25)", run: () => { switchView("balance"); spotAndOpen("#help-tier2", "help-tier2"); } },
+        { t: 122.5, label: "Guarantee · Fair-Use & 3-Strike", run: () => { switchView("balance"); spotAndOpen("#help-fair", "help-fair"); } },
+        { t: 145.9, label: "Intake · 2. Start a Visual Fix", run: () => { switchView("chat"); selectOsQuiet("windows_11"); spotAndOpen(".screen-title", "help-badge"); } },
+        { t: 153.7, label: "Step 1 · Pick Your Device (iPad = 50 fixes)", run: () => { switchView("chat"); selectOsQuiet("ipados"); spotAndOpen("#osRow", "help-os"); } },
+        { t: 172.2, label: "Step 2 · OS Version (Optional)", run: () => { switchView("chat"); spotAndOpen("#osVersionInput", "help-osVer"); } },
+        { t: 185.5, label: "Step 3 · Your Screen & Privacy", run: () => { switchView("chat"); spotAndOpen(".attach-grid", "help-screen"); } },
+        { t: 205.2, label: "Step 4 · Already Tried (Optional)", run: () => { switchView("chat"); spotAndOpen("#triedInput", "help-tried"); } },
+        { t: 217.4, label: "Step 5 · 512-Character Problem Box", run: () => { switchView("chat"); spotAndOpen(".box-wrap", "help-box"); } },
+        { t: 234.8, label: "Send · Real Screen & Amber Tap Box", run: () => { switchView("chat"); spotAndOpen("#sendBtn", "help-send"); } },
+        { t: 256.8, label: "Tour Complete · Ready to Explore", run: () => { clearSpots(); closeAllPops(); switchView("home"); setTheme(true); } }
+      ];
+
+      function runCueForTime(cur) {
+        let idx = 0;
+        for (let i = 0; i < CUES.length; i++) {
+          if (cur >= CUES[i].t) idx = i;
+        }
+        if (idx !== lastCueIdx) {
+          lastCueIdx = idx;
+          const cue = CUES[idx];
+          if (statusEl) statusEl.textContent = "Tour: " + cue.label;
+          cue.run();
+        }
+      }
+
+      playBtn.addEventListener("click", () => {
+        if (audio.paused) {
+          userPaused = false;
+          audio.play().catch(() => {});
+        } else {
+          userPaused = true;
+          audio.pause();
+        }
+      });
+
+      audio.addEventListener("play", () => {
+        playBtn.innerHTML = "&#10074;&#10074;";
+        playBtn.classList.add("playing");
+        playBtn.setAttribute("aria-label", "Pause guided tour");
+        runCueForTime(audio.currentTime);
+      });
+
+      audio.addEventListener("pause", () => {
+        playBtn.innerHTML = "&#9654;";
+        playBtn.classList.remove("playing");
+        playBtn.setAttribute("aria-label", "Play guided tour");
+        if (userPaused && statusEl) {
+          statusEl.textContent = "Paused — tap any control or press play to resume";
+        }
+        tourDriving = false;
+      });
+
+      audio.addEventListener("loadedmetadata", () => {
+        timeEl.textContent = "0:00 / " + fmt(audio.duration);
+      });
+
+      audio.addEventListener("timeupdate", () => {
+        if (isFinite(audio.duration) && audio.duration > 0) {
+          scrub.value = (audio.currentTime / audio.duration) * 100;
+          timeEl.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+        }
+        if (!audio.paused) runCueForTime(audio.currentTime);
+      });
+
+      audio.addEventListener("ended", () => {
+        scrub.value = 0;
+        lastCueIdx = -1;
+        clearSpots();
+        tourDriving = false;
+        timeEl.textContent = "0:00 / " + fmt(audio.duration);
+        if (statusEl) statusEl.textContent = "Tour finished — press play to replay";
+      });
+
+      scrub.addEventListener("input", () => {
+        if (isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = (scrub.value / 100) * audio.duration;
+          lastCueIdx = -1;
+          runCueForTime(audio.currentTime);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
