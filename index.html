@@ -382,24 +382,43 @@
     }
 
     .help-pop {
-      margin-top: 7px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--hint-bg);
-      border-left: 3px solid var(--hint-border);
-      border-top: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      color: var(--text-main);
-      font-size: 12.5px;
-      line-height: 1.42;
+      margin-top: 8px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #051B24 0%, #144B5E 55%, #3690AA 100%);
+      color: #FFFFFF;
+      border: 2px solid #5BAEC4;
+      border-left: 6px solid #FBBF24;
+      font-size: 17px;
+      line-height: 1.5;
       text-align: left;
+      box-shadow: 0 14px 32px rgba(5, 27, 36, 0.45);
       animation: popFade 0.14s ease;
     }
     .help-pop.hidden { display: none !important; }
-    .help-pop p { margin: 0 0 4px 0; }
+    .help-pop p { margin: 0 0 10px 0; color: #FFFFFF; }
     .help-pop p:last-child { margin-bottom: 0; }
-    .help-pop strong { color: var(--amber-text); font-weight: 700; }
+    .help-pop strong {
+      color: #FDE68A;
+      font-weight: 800;
+      display: block;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+    body.dark-mode .help-pop {
+      background: linear-gradient(135deg, #FFEDD5 0%, #FDBA74 100%);
+      color: #1F1412;
+      border: 2px solid #FB923C;
+      border-left: 6px solid #EA580C;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+    }
+    body.dark-mode .help-pop p { color: #1F1412; }
+    body.dark-mode .help-pop strong {
+      color: #9A3412;
+    }
+
 
     @keyframes popFade {
       from { opacity: 0; transform: translateY(-3px); }
@@ -955,6 +974,14 @@
       }
       pop.classList.toggle("hidden", !isHidden);
       dot.classList.toggle("open", isHidden);
+      if (isHidden) {
+        setTimeout(() => {
+          const r = pop.getBoundingClientRect();
+          if (r.bottom > window.innerHeight - 24 || r.top < 24) {
+            try { pop.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
+          }
+        }, 60);
+      }
     }
 
     document.querySelectorAll(".info-dot[data-help]").forEach((dot) => {
