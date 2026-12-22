@@ -360,16 +360,19 @@
 
     .help-intro {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 11px;
-      border-radius: 10px;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
       background: var(--hint-bg);
-      border: 1px solid var(--hint-border);
+      border: 2px solid var(--hint-border);
+      border-left: 6px solid var(--hint-border);
       color: var(--text-main);
-      font-size: 12.5px;
-      line-height: 1.38;
+      font-size: 13.5px;
+      line-height: 1.42;
+      font-weight: 500;
       margin-bottom: 10px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
     }
     .help-intro .info-dot {
       pointer-events: none;
@@ -603,12 +606,17 @@
       </div>
     </div>
 
+    <div class="help-intro" id="helpIntroTop">
+      <span class="info-dot" aria-hidden="true">i</span>
+      <span><strong style="display:block;font-size:15.5px;margin-bottom:4px;">Read these instructions first:</strong>Tap any <strong>i</strong> icon to see what it does and why it helps. Tap outside a card to close it. Use <strong>Help: All Open</strong> at the top to open them all at once. Or press <strong>Play</strong> below for a 4-minute guided walkthrough.</span>
+    </div>
+
     <div class="audio-bar" id="audioBar">
       <button id="audioPlayBtn" class="audio-play-btn" type="button" aria-label="Play audio walkthrough">&#9654;</button>
       <div class="audio-meta">
         <div class="audio-title-row">
-          <span>Guided Tour v4 · What it does / Why it helps (4:19)</span>
-          <span class="audio-sub" id="audioTime">0:00 / 4:19</span>
+          <span>Guided Tour v4 · What it does / Why it helps (4:16)</span>
+          <span class="audio-sub" id="audioTime">0:00 / 4:16</span>
         </div>
         <div class="tour-status" id="tourStatus">Tap Play for a 4-minute guided audio tour.</div>
         <input id="audioScrub" class="audio-scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="Audio progress" />
@@ -619,11 +627,6 @@
     <!-- HOME COVERING PAGE -->
     <section id="viewHome" class="panel">
       <div class="panel-body">
-        <div class="help-intro">
-          <span class="info-dot" aria-hidden="true">i</span>
-          <span>Tap any <strong>i</strong> icon to see what it does and why it helps. Use <strong>Help: All Open</strong> at the top to open them all at once.</span>
-        </div>
-
         <div class="card">
           <strong>A navigational map for IT support.</strong>
           <span>We show one clear screen picture at a time with where to tap and what to avoid. You only pay when a solution works.</span>
@@ -678,7 +681,7 @@
 
         <div class="help-intro">
           <span class="info-dot" aria-hidden="true">i</span>
-          <span>Tap any <strong>i</strong> icon beside a step for a quick explanation.</span>
+          <span>Tap any <strong>i</strong> icon beside a step for a quick explanation. Tap outside a card to close it.</span>
         </div>
 
         <div class="badge-row">
@@ -796,7 +799,7 @@
 
         <div class="help-intro">
           <span class="info-dot" aria-hidden="true">i</span>
-          <span>Tap any <strong>i</strong> icon below to see how pricing and refunds protect you.</span>
+          <span>Tap any <strong>i</strong> icon below to see how pricing and refunds protect you. Tap outside a card to close it.</span>
         </div>
 
         <div class="card">
@@ -959,7 +962,39 @@
       });
       document.querySelectorAll(".info-dot[data-help]").forEach((dot) => {
         dot.classList.toggle("open", state.guideOn);
+        dot.setAttribute("aria-expanded", state.guideOn ? "true" : "false");
       });
+    }
+
+    function ensureVisible(primaryEl, popEl) {
+      setTimeout(() => {
+        const margin = 20;
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        const rects = [];
+        if (primaryEl) rects.push(primaryEl.getBoundingClientRect());
+        if (popEl && !popEl.classList.contains("hidden")) rects.push(popEl.getBoundingClientRect());
+        if (!rects.length) return;
+        const top = Math.min(...rects.map((r) => r.top));
+        const bottom = Math.max(...rects.map((r) => r.bottom));
+        const combinedHeight = bottom - top;
+        const avail = vh - margin * 2;
+        if (top >= margin && bottom <= vh - margin) return;
+        let delta = 0;
+        if (combinedHeight <= avail) {
+          if (bottom > vh - margin) {
+            delta = bottom - (vh - margin);
+          } else if (top < margin) {
+            delta = top - margin;
+          }
+        } else {
+          delta = top - margin;
+        }
+        try {
+          window.scrollBy({ top: delta, behavior: "smooth" });
+        } catch (_) {
+          window.scrollBy(0, delta);
+        }
+      }, 60);
     }
 
     function toggleSingleHelp(dot) {
@@ -970,17 +1005,13 @@
       if (!state.guideOn) {
         // Close any other open single pop-down so iPhone stays uncluttered
         document.querySelectorAll(".help-pop").forEach((p) => p.classList.add("hidden"));
-        document.querySelectorAll(".info-dot[data-help]").forEach((d) => d.classList.remove("open"));
+        document.querySelectorAll(".info-dot[data-help]").forEach((d) => { d.classList.remove("open"); d.setAttribute("aria-expanded", "false"); });
       }
       pop.classList.toggle("hidden", !isHidden);
       dot.classList.toggle("open", isHidden);
+      dot.setAttribute("aria-expanded", isHidden ? "true" : "false");
       if (isHidden) {
-        setTimeout(() => {
-          const r = pop.getBoundingClientRect();
-          if (r.bottom > window.innerHeight - 24 || r.top < 24) {
-            try { pop.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (_) {}
-          }
-        }, 60);
+        ensureVisible(dot, pop);
       }
     }
 
@@ -1004,7 +1035,7 @@
       if (state.guideOn) return;
       if (e.target.closest(".info-dot[data-help]") || e.target.closest(".help-pop")) return;
       document.querySelectorAll(".help-pop").forEach((p) => p.classList.add("hidden"));
-      document.querySelectorAll(".info-dot[data-help]").forEach((d) => d.classList.remove("open"));
+      document.querySelectorAll(".info-dot[data-help]").forEach((d) => { d.classList.remove("open"); d.setAttribute("aria-expanded", "false"); });
     });
 
     function switchView(v) {
@@ -1439,20 +1470,24 @@
       function spotAndOpen(targetSel, popId) {
         clearSpots();
         closeAllPops();
+        let activePop = null;
         if (popId) {
-          const pop = document.getElementById(popId);
-          if (pop) {
-            pop.classList.remove("hidden");
+          activePop = document.getElementById(popId);
+          if (activePop) {
+            activePop.classList.remove("hidden");
             const dot = document.querySelector('.info-dot[data-help="' + popId + '"]');
-            if (dot) dot.classList.add("open");
+            if (dot) { dot.classList.add("open"); dot.setAttribute("aria-expanded", "true"); }
           }
         }
+        let activeEl = null;
         if (targetSel) {
-          const el = document.querySelector(targetSel);
-          if (el) {
-            el.classList.add("tour-spot");
-            try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+          activeEl = document.querySelector(targetSel);
+          if (activeEl) {
+            activeEl.classList.add("tour-spot");
           }
+        }
+        if (activeEl || activePop) {
+          ensureVisible(activeEl || activePop, activePop);
         }
       }
 
@@ -1475,7 +1510,7 @@
       const CUES = [
         { t: 0.0,   label: "Home · Welcome (Charon = What · Claire = Why)", run: () => { tourDriving = true; setTheme(true); switchView("home"); closeAllPops(); clearSpots(); } },
         { t: 15.4,  label: "Top Bar · 3 Quiet Controls", run: () => { switchView("home"); spotAndOpen(".top-actions", null); } },
-        { t: 24.4,  label: "Inline i-Icons · Help: On Tap", run: () => { switchView("home"); spotAndOpen("#goBalanceBtn", "help-balanceTile"); } },
+        { t: 24.4,  label: "Inline i-Icons · Help: On Tap", run: () => { switchView("home"); spotAndOpen("#guideBtn", null); } },
         { t: 37.4,  label: "Help: All Open · Expand Everything", run: () => { switchView("home"); clearSpots(); state.guideOn = true; applyGuideUI(); $("guideBtn").classList.add("tour-spot"); } },
         { t: 47.3,  label: "Theme · Apricot Day Mode", run: () => { closeAllPops(); setTheme(false); spotAndOpen("#themeBtn", "help-theme"); } },
         { t: 53.6,  label: "Theme · Deep Teal Night Mode", run: () => { setTheme(true); spotAndOpen("#themeBtn", "help-theme"); } },
