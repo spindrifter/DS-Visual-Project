@@ -583,7 +583,6 @@
         </div>
       </div>
       <div class="top-actions">
-        <button id="guideBtn" class="icon-btn" type="button">Help: On Tap</button>
         <span class="top-btn-group">
           <button id="themeBtn" class="icon-btn" type="button">Day Mode</button>
           <span class="info-dot" role="button" tabindex="0" data-help="help-theme" aria-label="About Day Mode and Night Mode">i</span>
@@ -608,15 +607,15 @@
 
     <div class="help-intro" id="helpIntroTop">
       <span class="info-dot" aria-hidden="true">i</span>
-      <span><strong style="display:block;font-size:15.5px;margin-bottom:4px;">Read these instructions first:</strong>Tap any <strong>i</strong> icon to see what it does and why it helps. Tap outside a card to close it. Use <strong>Help: All Open</strong> at the top to open them all at once. Or press <strong>Play</strong> below for a 4-minute guided walkthrough.</span>
+      <span><strong style="display:block;font-size:15.5px;margin-bottom:4px;">Read these instructions first:</strong>Tap any <strong>i</strong> icon to see what it does and why it helps. Tap outside a card to close it. Or press <strong>Play</strong> below for a 4-minute guided walkthrough.</span>
     </div>
 
     <div class="audio-bar" id="audioBar">
       <button id="audioPlayBtn" class="audio-play-btn" type="button" aria-label="Play audio walkthrough">&#9654;</button>
       <div class="audio-meta">
         <div class="audio-title-row">
-          <span>Guided Tour v4 · What it does / Why it helps (4:16)</span>
-          <span class="audio-sub" id="audioTime">0:00 / 4:16</span>
+          <span>Guided Tour v4 · What it does / Why it helps (4:18)</span>
+          <span class="audio-sub" id="audioTime">0:00 / 4:18</span>
         </div>
         <div class="tour-status" id="tourStatus">Tap Play for a 4-minute guided audio tour.</div>
         <input id="audioScrub" class="audio-scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="Audio progress" />
@@ -663,7 +662,7 @@
             </div>
             <div id="help-startFix" class="help-pop hidden" data-scope="home">
               <p><strong>What it does:</strong> Opens the 1-screen intake form where you pick your device and describe the problem.</p>
-              <p><strong>Why it helps:</strong> Gets you straight into fixing your issue in one tap, with no login hoops.</p>
+              <p><strong>Why it helps:</strong> Gets you straight into fixing your issue in one tap.</p>
             </div>
           </div>
         </div>
@@ -950,19 +949,13 @@
     }
 
     function applyGuideUI() {
-      const gBtn = $("guideBtn");
-      gBtn.textContent = state.guideOn ? "Help: All Open" : "Help: On Tap";
-      gBtn.classList.toggle("active", state.guideOn);
+      state.guideOn = false;
       document.querySelectorAll(".help-pop").forEach((pop) => {
-        if (state.guideOn) {
-          pop.classList.remove("hidden");
-        } else {
-          pop.classList.add("hidden");
-        }
+        pop.classList.add("hidden");
       });
       document.querySelectorAll(".info-dot[data-help]").forEach((dot) => {
-        dot.classList.toggle("open", state.guideOn);
-        dot.setAttribute("aria-expanded", state.guideOn ? "true" : "false");
+        dot.classList.remove("open");
+        dot.setAttribute("aria-expanded", "false");
       });
     }
 
@@ -1389,7 +1382,6 @@
     $("balanceTabBtn").onclick = () => switchView(state.view === "balance" ? "home" : "balance");
     document.querySelectorAll(".back-home").forEach((b) => { b.onclick = () => switchView("home"); });
 
-    $("guideBtn").onclick = () => { state.guideOn = !state.guideOn; applyGuideUI(); };
     $("themeBtn").onclick = () => {
       const dark = document.body.classList.toggle("dark-mode");
       $("themeBtn").textContent = dark ? "Day Mode" : "Night Mode";
@@ -1510,8 +1502,8 @@
       const CUES = [
         { t: 0.0,   label: "Home · Welcome (Charon = What · Claire = Why)", run: () => { tourDriving = true; setTheme(true); switchView("home"); closeAllPops(); clearSpots(); } },
         { t: 15.4,  label: "Top Bar · 3 Quiet Controls", run: () => { switchView("home"); spotAndOpen(".top-actions", null); } },
-        { t: 24.4,  label: "Inline i-Icons · Help: On Tap", run: () => { switchView("home"); spotAndOpen("#guideBtn", null); } },
-        { t: 37.4,  label: "Help: All Open · Expand Everything", run: () => { switchView("home"); clearSpots(); state.guideOn = true; applyGuideUI(); $("guideBtn").classList.add("tour-spot"); } },
+        { t: 24.4,  label: "Inline i-Icons · Tap One at a Time", run: () => { switchView("home"); spotAndOpen(".top-actions", null); } },
+        { t: 37.4,  label: "Single-Tap Help · Keeps Screen Clear", run: () => { switchView("home"); closeAllPops(); spotAndOpen("#goBalanceBtn", null); } },
         { t: 47.3,  label: "Theme · Apricot Day Mode", run: () => { closeAllPops(); setTheme(false); spotAndOpen("#themeBtn", "help-theme"); } },
         { t: 53.6,  label: "Theme · Deep Teal Night Mode", run: () => { setTheme(true); spotAndOpen("#themeBtn", "help-theme"); } },
         { t: 60.1,  label: "Home · 1. Balance & Pricing Details First", run: () => { switchView("home"); spotAndOpen("#goBalanceBtn", "help-balanceTile"); } },
