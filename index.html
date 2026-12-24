@@ -614,8 +614,8 @@
       <button id="audioPlayBtn" class="audio-play-btn" type="button" aria-label="Play audio walkthrough">&#9654;</button>
       <div class="audio-meta">
         <div class="audio-title-row">
-          <span>Guided Tour v4 · What it does / Why it helps (4:18)</span>
-          <span class="audio-sub" id="audioTime">0:00 / 4:18</span>
+          <span>Guided Tour v4 · What it does / Why it helps (4:13)</span>
+          <span class="audio-sub" id="audioTime">0:00 / 4:13</span>
         </div>
         <div class="tour-status" id="tourStatus">Tap Play for a 4-minute guided audio tour.</div>
         <input id="audioScrub" class="audio-scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="Audio progress" />
@@ -1498,27 +1498,27 @@
         $("ipadNotice").classList.toggle("hidden", osKey !== "ipados");
       }
 
-      // Timed cues aligned to natural speech pauses in v4_walkthrough.mp4 (256.8s)
+      // Timed cues aligned to natural speech pauses in v4_walkthrough.mp4 (253.0s / 4:13)
       const CUES = [
         { t: 0.0,   label: "Home · Welcome (Charon = What · Claire = Why)", run: () => { tourDriving = true; setTheme(true); switchView("home"); closeAllPops(); clearSpots(); } },
-        { t: 15.4,  label: "Top Bar · 3 Quiet Controls", run: () => { switchView("home"); spotAndOpen(".top-actions", null); } },
-        { t: 24.4,  label: "Inline i-Icons · Tap One at a Time", run: () => { switchView("home"); spotAndOpen(".top-actions", null); } },
-        { t: 37.4,  label: "Single-Tap Help · Keeps Screen Clear", run: () => { switchView("home"); closeAllPops(); spotAndOpen("#goBalanceBtn", null); } },
-        { t: 47.3,  label: "Theme · Apricot Day Mode", run: () => { closeAllPops(); setTheme(false); spotAndOpen("#themeBtn", "help-theme"); } },
-        { t: 53.6,  label: "Theme · Deep Teal Night Mode", run: () => { setTheme(true); spotAndOpen("#themeBtn", "help-theme"); } },
-        { t: 60.1,  label: "Home · 1. Balance & Pricing Details First", run: () => { switchView("home"); spotAndOpen("#goBalanceBtn", "help-balanceTile"); } },
-        { t: 71.2,  label: "Balance · Prepaid Wallet", run: () => { switchView("balance"); spotAndOpen("#balanceBig", "help-wallet"); } },
-        { t: 86.2,  label: "Pricing · Tier 1 Instant Fix ($0.75)", run: () => { switchView("balance"); spotAndOpen("#help-tier1", "help-tier1"); } },
-        { t: 101.7, label: "Pricing · Tier 2 Central Engineer AI ($1.25)", run: () => { switchView("balance"); spotAndOpen("#help-tier2", "help-tier2"); } },
-        { t: 122.5, label: "Guarantee · Fair-Use & 3-Strike", run: () => { switchView("balance"); spotAndOpen("#help-fair", "help-fair"); } },
-        { t: 145.9, label: "Intake · 2. Start a Visual Fix", run: () => { switchView("chat"); selectOsQuiet("windows_11"); spotAndOpen(".screen-title", "help-badge"); } },
-        { t: 153.7, label: "Step 1 · Pick Your Device (iPad = 50 fixes)", run: () => { switchView("chat"); selectOsQuiet("ipados"); spotAndOpen("#osRow", "help-os"); } },
-        { t: 172.2, label: "Step 2 · OS Version (Optional)", run: () => { switchView("chat"); spotAndOpen("#osVersionInput", "help-osVer"); } },
-        { t: 185.5, label: "Step 3 · Your Screen & Privacy", run: () => { switchView("chat"); spotAndOpen(".attach-grid", "help-screen"); } },
-        { t: 205.2, label: "Step 4 · Already Tried (Optional)", run: () => { switchView("chat"); spotAndOpen("#triedInput", "help-tried"); } },
-        { t: 217.4, label: "Step 5 · 512-Character Problem Box", run: () => { switchView("chat"); spotAndOpen(".box-wrap", "help-box"); } },
-        { t: 234.8, label: "Send · Real Screen & Amber Tap Box", run: () => { switchView("chat"); spotAndOpen("#sendBtn", "help-send"); } },
-        { t: 256.8, label: "Tour Complete · Ready to Explore", run: () => { clearSpots(); closeAllPops(); switchView("home"); setTheme(true); } }
+        { t: 15.1,  label: "Top Bar · 2 Quiet Controls", run: () => { switchView("home"); spotAndOpen(".top-actions", null); } },
+        { t: 23.0,  label: "Inline i-Icons · Tap One at a Time", run: () => { switchView("home"); spotAndOpen(".top-actions", null); } },
+        { t: 31.5,  label: "Single-Tap Help · Keeps Screen Clear", run: () => { switchView("home"); closeAllPops(); spotAndOpen("#goBalanceBtn", null); } },
+        { t: 41.4,  label: "Theme · Apricot Day Mode", run: () => { closeAllPops(); setTheme(false); spotAndOpen("#themeBtn", "help-theme"); } },
+        { t: 47.7,  label: "Theme · Deep Teal Night Mode", run: () => { setTheme(true); spotAndOpen("#themeBtn", "help-theme"); } },
+        { t: 54.2,  label: "Home · 1. Balance & Pricing Details First", run: () => { switchView("home"); spotAndOpen("#goBalanceBtn", "help-balanceTile"); } },
+        { t: 65.3,  label: "Balance · Prepaid Wallet", run: () => { switchView("balance"); spotAndOpen("#balanceBig", "help-wallet"); } },
+        { t: 80.3,  label: "Pricing · Tier 1 Instant Fix ($0.75)", run: () => { switchView("balance"); spotAndOpen("#help-tier1", "help-tier1"); } },
+        { t: 95.8,  label: "Pricing · Tier 2 Central Engineer AI ($1.25)", run: () => { switchView("balance"); spotAndOpen("#help-tier2", "help-tier2"); } },
+        { t: 116.6, label: "Guarantee · Fair-Use & 3-Strike", run: () => { switchView("balance"); spotAndOpen("#help-fair", "help-fair"); } },
+        { t: 140.0, label: "Intake · 2. Start a Visual Fix", run: () => { switchView("chat"); selectOsQuiet("windows_11"); spotAndOpen(".screen-title", "help-badge"); } },
+        { t: 147.8, label: "Step 1 · Pick Your Device (iPad = 50 fixes)", run: () => { switchView("chat"); selectOsQuiet("ipados"); spotAndOpen("#osRow", "help-os"); } },
+        { t: 166.3, label: "Step 2 · OS Version (Optional)", run: () => { switchView("chat"); spotAndOpen("#osVersionInput", "help-osVer"); } },
+        { t: 179.6, label: "Step 3 · Your Screen & Privacy", run: () => { switchView("chat"); spotAndOpen(".attach-grid", "help-screen"); } },
+        { t: 199.3, label: "Step 4 · Already Tried (Optional)", run: () => { switchView("chat"); spotAndOpen("#triedInput", "help-tried"); } },
+        { t: 211.5, label: "Step 5 · 512-Character Problem Box", run: () => { switchView("chat"); spotAndOpen(".box-wrap", "help-box"); } },
+        { t: 228.9, label: "Send · Real Screen & Amber Tap Box", run: () => { switchView("chat"); spotAndOpen("#sendBtn", "help-send"); } },
+        { t: 250.9, label: "Tour Complete · Ready to Explore", run: () => { clearSpots(); closeAllPops(); switchView("home"); setTheme(true); } }
       ];
 
       function runCueForTime(cur) {
