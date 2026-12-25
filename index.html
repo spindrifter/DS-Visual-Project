@@ -607,15 +607,15 @@
 
     <div class="help-intro" id="helpIntroTop">
       <span class="info-dot" aria-hidden="true">i</span>
-      <span><strong style="display:block;font-size:15.5px;margin-bottom:4px;">Read these instructions first:</strong>Tap any <strong>i</strong> icon to see what it does and why it helps. Tap outside a card to close it. Or press <strong>Play</strong> below for a 4-minute guided walkthrough.</span>
+      <span><strong style="display:block;font-size:15.5px;margin-bottom:4px;">Read these instructions first:</strong>Tap any <strong>i</strong> icon to see what it does and why it helps. Tap outside a card to close it. Or press <strong>Play</strong> below for a 3-minute guided walkthrough.</span>
     </div>
 
     <div class="audio-bar" id="audioBar">
       <button id="audioPlayBtn" class="audio-play-btn" type="button" aria-label="Play audio walkthrough">&#9654;</button>
       <div class="audio-meta">
         <div class="audio-title-row">
-          <span>Guided Tour v4 · What it does / Why it helps (4:13)</span>
-          <span class="audio-sub" id="audioTime">0:00 / 4:13</span>
+          <span>Guided Tour v4 · What it does / Why it helps (3:05)</span>
+          <span class="audio-sub" id="audioTime">0:00 / 3:05</span>
         </div>
         <div class="tour-status" id="tourStatus">Tap Play for a 4-minute guided audio tour.</div>
         <input id="audioScrub" class="audio-scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="Audio progress" />
@@ -815,25 +815,37 @@
 
         <div class="card">
           <div class="card-head">
-            <strong>Tier 1 Instant Fix: $0.75</strong>
+            <strong>Tier 1 Instant Fix: $1.00</strong>
             <span class="info-dot" role="button" tabindex="0" data-help="help-tier1" aria-label="About Tier 1 pricing">i</span>
           </div>
-          <span>Verified step-by-step fix. If it does not work, tap "Did not fix it?" for an instant $0.75 credit back.</span>
+          <span>Verified step-by-step fix. If it does not work, tap "Did not fix it?" for an instant $1.00 credit back.</span>
           <div id="help-tier1" class="help-pop hidden" data-scope="balance">
-            <p><strong>What it does:</strong> Deducts $0.75 when a verified fix is shown, with an instant credit-back if it does not work.</p>
+            <p><strong>What it does:</strong> Deducts $1.00 when a verified fix is shown, with an instant credit-back if it does not work.</p>
             <p><strong>Why it helps:</strong> One low, flat price — the exact same rate for individuals and businesses alike.</p>
           </div>
         </div>
 
         <div class="card">
           <div class="card-head">
-            <strong>Tier 2 Central Engineer AI: $1.25</strong>
+            <strong>Tier 2 Central Engineer AI: $1.50</strong>
             <span class="info-dot" role="button" tabindex="0" data-help="help-tier2" aria-label="About Tier 2 pricing">i</span>
           </div>
-          <span>Used only if Tier 1 cannot match your issue. You pay $1.25 only if solved ($0 if unsolved).</span>
+          <span>Used only if Tier 1 cannot match your issue. You pay $1.50 only if solved ($0 if unsolved).</span>
           <div id="help-tier2" class="help-pop hidden" data-scope="balance">
-            <p><strong>What it does:</strong> Runs only when Tier 1 has no match. Charges $1.25 only when you confirm "Fixed it" ($0 if unsolved).</p>
+            <p><strong>What it does:</strong> Runs only when Tier 1 has no match. Charges $1.50 only when you confirm "Fixed it" ($0 if unsolved).</p>
             <p><strong>Why it helps:</strong> Safe way to tackle rarer problems with zero financial risk if it fails.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <strong>Bonus Pack &amp; Commercial Contracts</strong>
+            <span class="info-dot" role="button" tabindex="0" data-help="help-packs" aria-label="About bonus packs and commercial contracts">i</span>
+          </div>
+          <span>$50 pack gives $55 credit (10% bonus) for families and small businesses sharing a wallet. Larger commercial contracts: prices upon application.</span>
+          <div id="help-packs" class="help-pop hidden" data-scope="balance">
+            <p><strong>What it does:</strong> Adds a 10% bonus ($55 credit on a $50 pack) available to everyone under strict price parity, with custom contracts priced upon application.</p>
+            <p><strong>Why it helps:</strong> Gives families and small teams extra value while keeping the exact same per-fix rates ($1.00 / $1.50) for every customer.</p>
           </div>
         </div>
 
@@ -1146,7 +1158,7 @@
               <div class="step-count">Optional</div>
             </div>
             <div class="helper-text">Quick Check (3 of 3) did not solve your issue. You can opt in to Central Engineer AI or stop now with no extra charge.</div>
-            <button id="optInTier2Btn" class="send-btn" type="button">Ask Central Engineer AI ($1.25 only if solved)</button>
+            <button id="optInTier2Btn" class="send-btn" type="button">Ask Central Engineer AI ($1.50 only if solved)</button>
             <button id="declineTier2Btn" class="btn-sec" type="button">Stop &amp; claim refund</button>
           </div>
         `;
@@ -1156,7 +1168,7 @@
           state.turn = 4;
           updateBadge();
           renderGuide();
-          addMsg("Opted in to Central Engineer AI ($1.25 only if solved, $0 if unsolved). Tap Send or attach a screenshot to continue.", "bot");
+          addMsg("Opted in to Central Engineer AI ($1.50 only if solved, $0 if unsolved). Tap Send or attach a screenshot to continue.", "bot");
         };
         $("declineTier2Btn").onclick = () => {
           state.awaitingTier2OptIn = false;
@@ -1215,7 +1227,7 @@
             state.balanceCents -= 125;
             saveWallet();
           }
-          addMsg("Solved! $1.25 charged for Central Engineer AI.", "bot");
+          addMsg("Solved! $1.50 charged for Central Engineer AI.", "bot");
         } else {
           addMsg("Solved! Thank you for confirming.", "bot");
         }
@@ -1282,7 +1294,7 @@
         }
         state.activeIssue = found;
         state.isProvisional = false;
-        addMsg("Matched: " + found.t + " ($0.75 held; instant credit back if not fixed).", "bot");
+        addMsg("Matched: " + found.t + " ($1.00 held; instant credit back if not fixed).", "bot");
         renderGuide();
         return;
       }
@@ -1308,7 +1320,7 @@
             }
             state.activeIssue = dbMatch;
             state.isProvisional = false;
-            addMsg("Matched: " + dbMatch.t + " ($0.75 held; instant credit back if not fixed).", "bot");
+            addMsg("Matched: " + dbMatch.t + " ($1.00 held; instant credit back if not fixed).", "bot");
             renderGuide();
             return;
           }
@@ -1334,7 +1346,7 @@
             step: ai.step
           };
           state.isProvisional = true;
-          addMsg("Live guide ready ($1.25 only if solved, $0 if unsolved).", "bot");
+          addMsg("Live guide ready ($1.50 only if solved, $0 if unsolved).", "bot");
           renderGuide();
           return;
         }
@@ -1358,7 +1370,7 @@
         const fallbackOs = state.os === "ipados" ? "ios" : state.os;
         state.activeIssue = pool.find((x) => x.os === state.os || x.os === fallbackOs) || pool[0];
         state.isProvisional = true;
-        addMsg("Central Engineer AI ready ($1.25 only if solved, $0 if unsolved).", "bot");
+        addMsg("Central Engineer AI ready ($1.50 only if solved, $0 if unsolved).", "bot");
         renderGuide();
       }
     }
@@ -1498,27 +1510,25 @@
         $("ipadNotice").classList.toggle("hidden", osKey !== "ipados");
       }
 
-      // Timed cues aligned to natural speech pauses in v4_walkthrough.mp4 (253.0s / 4:13)
+      // Timed cues aligned to regenerated v4_walkthrough.mp4 (185.1s / 3:05, $1.00 / $1.50 locked pricing)
       const CUES = [
         { t: 0.0,   label: "Home · Welcome (Charon = What · Claire = Why)", run: () => { tourDriving = true; setTheme(true); switchView("home"); closeAllPops(); clearSpots(); } },
-        { t: 15.1,  label: "Top Bar · 2 Quiet Controls", run: () => { switchView("home"); spotAndOpen(".top-actions", null); } },
-        { t: 23.0,  label: "Inline i-Icons · Tap One at a Time", run: () => { switchView("home"); spotAndOpen(".top-actions", null); } },
-        { t: 31.5,  label: "Single-Tap Help · Keeps Screen Clear", run: () => { switchView("home"); closeAllPops(); spotAndOpen("#goBalanceBtn", null); } },
-        { t: 41.4,  label: "Theme · Apricot Day Mode", run: () => { closeAllPops(); setTheme(false); spotAndOpen("#themeBtn", "help-theme"); } },
-        { t: 47.7,  label: "Theme · Deep Teal Night Mode", run: () => { setTheme(true); spotAndOpen("#themeBtn", "help-theme"); } },
-        { t: 54.2,  label: "Home · 1. Balance & Pricing Details First", run: () => { switchView("home"); spotAndOpen("#goBalanceBtn", "help-balanceTile"); } },
-        { t: 65.3,  label: "Balance · Prepaid Wallet", run: () => { switchView("balance"); spotAndOpen("#balanceBig", "help-wallet"); } },
-        { t: 80.3,  label: "Pricing · Tier 1 Instant Fix ($0.75)", run: () => { switchView("balance"); spotAndOpen("#help-tier1", "help-tier1"); } },
-        { t: 95.8,  label: "Pricing · Tier 2 Central Engineer AI ($1.25)", run: () => { switchView("balance"); spotAndOpen("#help-tier2", "help-tier2"); } },
-        { t: 116.6, label: "Guarantee · Fair-Use & 3-Strike", run: () => { switchView("balance"); spotAndOpen("#help-fair", "help-fair"); } },
-        { t: 140.0, label: "Intake · 2. Start a Visual Fix", run: () => { switchView("chat"); selectOsQuiet("windows_11"); spotAndOpen(".screen-title", "help-badge"); } },
-        { t: 147.8, label: "Step 1 · Pick Your Device (iPad = 50 fixes)", run: () => { switchView("chat"); selectOsQuiet("ipados"); spotAndOpen("#osRow", "help-os"); } },
-        { t: 166.3, label: "Step 2 · OS Version (Optional)", run: () => { switchView("chat"); spotAndOpen("#osVersionInput", "help-osVer"); } },
-        { t: 179.6, label: "Step 3 · Your Screen & Privacy", run: () => { switchView("chat"); spotAndOpen(".attach-grid", "help-screen"); } },
-        { t: 199.3, label: "Step 4 · Already Tried (Optional)", run: () => { switchView("chat"); spotAndOpen("#triedInput", "help-tried"); } },
-        { t: 211.5, label: "Step 5 · 512-Character Problem Box", run: () => { switchView("chat"); spotAndOpen(".box-wrap", "help-box"); } },
-        { t: 228.9, label: "Send · Real Screen & Amber Tap Box", run: () => { switchView("chat"); spotAndOpen("#sendBtn", "help-send"); } },
-        { t: 250.9, label: "Tour Complete · Ready to Explore", run: () => { clearSpots(); closeAllPops(); switchView("home"); setTheme(true); } }
+        { t: 10.5,  label: "Top Bar · 2 Quiet Controls", run: () => { switchView("home"); spotAndOpen(".top-actions", null); } },
+        { t: 18.0,  label: "Inline i-Icons · Tap One at a Time", run: () => { switchView("home"); spotAndOpen(".top-actions", null); } },
+        { t: 28.0,  label: "Theme · Apricot Day / Deep Teal Night", run: () => { closeAllPops(); setTheme(false); spotAndOpen("#themeBtn", "help-theme"); } },
+        { t: 37.5,  label: "Home · 1. Balance & Pricing Details First", run: () => { setTheme(true); switchView("home"); spotAndOpen("#goBalanceBtn", "help-balanceTile"); } },
+        { t: 45.0,  label: "Balance · Prepaid Wallet (Annual Rollover)", run: () => { switchView("balance"); spotAndOpen("#balanceBig", "help-wallet"); } },
+        { t: 56.0,  label: "Pricing · Tier 1 Instant Fix ($1.00)", run: () => { switchView("balance"); spotAndOpen("#help-tier1", "help-tier1"); } },
+        { t: 70.0,  label: "Pricing · Tier 2 Central Engineer AI ($1.50)", run: () => { switchView("balance"); spotAndOpen("#help-tier2", "help-tier2"); } },
+        { t: 86.0,  label: "Packs & POA · $50 → $55 Credit", run: () => { switchView("balance"); spotAndOpen("#help-packs", "help-packs"); } },
+        { t: 101.0, label: "Guarantee · Fair-Use & 3-Strike", run: () => { switchView("balance"); spotAndOpen("#help-fair", "help-fair"); } },
+        { t: 114.0, label: "Intake · 2. Start a Visual Fix", run: () => { switchView("chat"); selectOsQuiet("windows_11"); spotAndOpen(".screen-title", "help-badge"); } },
+        { t: 120.5, label: "Step 1 · Pick Your Device (iPad = 50 fixes)", run: () => { switchView("chat"); selectOsQuiet("ipados"); spotAndOpen("#osRow", "help-os"); } },
+        { t: 132.0, label: "Step 2–3 · OS Version & Screen Privacy", run: () => { switchView("chat"); spotAndOpen(".attach-grid", "help-screen"); } },
+        { t: 147.0, label: "Step 4 · Already Tried (Optional)", run: () => { switchView("chat"); spotAndOpen("#triedInput", "help-tried"); } },
+        { t: 155.0, label: "Step 5 · 512-Character Problem Box", run: () => { switchView("chat"); spotAndOpen(".box-wrap", "help-box"); } },
+        { t: 168.0, label: "Send · Real Screen & Amber Tap Box", run: () => { switchView("chat"); spotAndOpen("#sendBtn", "help-send"); } },
+        { t: 181.0, label: "Tour Complete · Ready to Explore", run: () => { clearSpots(); closeAllPops(); switchView("home"); setTheme(true); } }
       ];
 
       function runCueForTime(cur) {
