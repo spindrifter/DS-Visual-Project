@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#051B24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DS Visual Privacy" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <title>Privacy Policy · DS Visual Support · juswundering</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-grad: linear-gradient(180deg, #C87654 0%, #E3A587 48%, #FBF0E8 100%);
+      --glass: rgba(255, 250, 246, 0.42);
+      --glass-strong: rgba(255, 250, 246, 0.72);
+      --text-main: #1F1412;
+      --text-muted: #4A312B;
+      --amber-text: #8C2D19;
+      --border: rgba(95, 45, 34, 0.28);
+      --hint-bg: rgba(140, 45, 25, 0.10);
+      --hint-border: #8C2D19;
+      --ok-bg: rgba(21, 128, 61, 0.12);
+      --ok-border: #15803D;
+      --ok-text: #14532D;
+    }
+
+    body.dark-mode {
+      color-scheme: dark;
+      --bg-grad: linear-gradient(180deg, #051B24 0%, #144B5E 48%, #3690AA 100%);
+      --glass: rgba(8, 35, 45, 0.88);
+      --glass-strong: #114557;
+      --text-main: #D6EFEA;
+      --text-muted: #A9D2CA;
+      --amber-text: #FBBF24;
+      --border: rgba(120, 200, 218, 0.34);
+      --hint-bg: rgba(251, 191, 36, 0.14);
+      --hint-border: #FBBF24;
+      --ok-bg: rgba(34, 197, 94, 0.16);
+      --ok-border: #22C55E;
+      --ok-text: #BBF7D0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      min-height: 100%;
+      background: #051B24;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text-main);
+      background: var(--bg-grad) fixed;
+      display: flex;
+      justify-content: center;
+      padding: max(36px, env(safe-area-inset-top)) 12px max(28px, env(safe-area-inset-bottom)) 12px;
+      line-height: 1.55;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand h1 {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      background: var(--glass);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      min-height: 38px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .panel {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .doc-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .callout {
+      background: var(--ok-bg);
+      border-left: 3px solid var(--ok-border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 14px;
+      color: var(--ok-text);
+    }
+
+    .note-box {
+      background: var(--hint-bg);
+      border-left: 3px solid var(--hint-border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    h2 {
+      font-family: Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--amber-text);
+    }
+
+    p, li {
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    a {
+      color: var(--amber-text);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 4px 0 8px 0;
+    }
+  </style>
+</head>
+<body class="dark-mode">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Privacy Policy</h1>
+        <div class="brand-sub">DS Visual Support &middot; juswundering</div>
+      </div>
+      <div class="top-actions">
+        <a class="pill-btn" href="./index.html">&larr; Back</a>
+        <button class="pill-btn" id="themeBtn" type="button" aria-label="Switch color theme">Day</button>
+      </div>
+    </header>
+
+    <main class="panel">
+      <div class="doc-meta">
+        <strong>Effective date:</strong> December 27, 2026<br />
+        <strong>App:</strong> <a href="https://spindrifter.github.io/DS-Visual-Project/">spindrifter.github.io/DS-Visual-Project/</a>
+      </div>
+
+      <div class="callout">
+        <strong>Short version:</strong> Screenshots are used only to guide your current fix and are never kept permanently. We do not sell your data, and we do not hand unresolved requests to human agents.
+      </div>
+
+      <section>
+        <h2>1. Screenshots Stay Ephemeral</h2>
+        <p>Attaching a screenshot is optional. When you add one from your photo library, files, or camera, it is sent inline only for that diagnostic request so the engine can match your screen. Screenshots are never stored permanently in public storage buckets.</p>
+      </section>
+
+      <section>
+        <h2>2. Information We Use</h2>
+        <ul>
+          <li><strong>Fix request details:</strong> Your chosen device (Windows 11, iPhone, iPad, Mac, or Android), optional OS version, optional steps you already tried, and your problem description (up to 512 characters).</li>
+          <li><strong>Account and wallet records:</strong> When you use a prepaid wallet account, we store your profile, immutable wallet ledger entries (top-ups, charges, credit-backs, and cash refunds), and fix session records (device, tier, outcome, and token counts). Row Level Security keeps your records readable only by your own signed-in account.</li>
+          <li><strong>Fair-use and quality records:</strong> When you tap <em>Did not fix it?</em>, we log your one-tap reason (<em>Screen looked different</em> or <em>Still broken after steps</em>) alongside the device, OS version, and issue ID to apply refund rules and flag outdated screen guides.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. Services That Power the App</h2>
+        <p>We keep the service lean and direct, with no third-party proxy layers or ad trackers:</p>
+        <ul>
+          <li><strong>GitHub Pages:</strong> Hosts the web app files.</li>
+          <li><strong>Supabase:</strong> Provides the database, verified issue library, user authentication, wallet ledger, and server-side Edge Function.</li>
+          <li><strong>Google Gemini 2.5 Flash:</strong> Processes diagnostic requests. If you explicitly opt in to a Tier 2 escalation, the engine may check official Microsoft, Apple, or Google support pages to verify steps.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Local Storage and Audio</h2>
+        <p>A Service Worker saves core app files (<code>index.html</code>, <code>manifest.json</code>, and app icons) on your device so the app loads quickly and falls back cleanly when offline. The optional 3:05 walkthrough audio (<code>v4_walkthrough.mp4</code>) is not pre-downloaded and streams only when you press play.</p>
+      </section>
+
+      <section>
+        <h2>5. Wallet, Credit-Backs, and Refunds</h2>
+        <ul>
+          <li><strong>Tier 1 Instant Fix ($1.00):</strong> Instant credit-back if unsolved.</li>
+          <li><strong>Tier 2 Central Engineer AI ($1.50):</strong> Optional opt-in only. Charged only when you confirm <em>Fixed it</em>; $0 if unsolved.</li>
+          <li><strong>Fair-use limits:</strong> Up to 2 instant automatic credit-backs per rolling 30 days and 1 refund per issue.</li>
+          <li><strong>3-Strike Fit Check:</strong> If 3 separate fixes in a row do not work, further requests pause, fees apply only to confirmed solved items, and any unused wallet balance is refunded.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Your Choices</h2>
+        <p>You never have to upload a screenshot or provide an OS version. You can clear cached app files anytime through your browser settings. Please do not type passwords, payment card numbers, or other sensitive personal details into the 512-character problem box.</p>
+      </section>
+
+      <div class="note-box">
+        <strong>Updates:</strong> If this policy changes before or after launch, we will update this page and its effective date. For questions about DS Visual Support, please reach out through the DS Visual Support portal.
+      </div>
+    </main>
+
+    <footer>
+      DS Visual Support &middot; juswundering &middot; Follow the pictures, not the words.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById("themeBtn");
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      function applyLabel() {
+        const isDark = document.body.classList.contains("dark-mode");
+        btn.textContent = isDark ? "Day" : "Night";
+        if (metaTheme) metaTheme.setAttribute("content", isDark ? "#051B24" : "#C87654");
+      }
+      btn.addEventListener("click", function () {
+        document.body.classList.toggle("dark-mode");
+        applyLabel();
+      });
+      applyLabel();
+    })();
+  </script>
+</body>
+</html>
