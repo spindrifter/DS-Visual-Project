@@ -1,10 +1,12 @@
 // DS Visual Support — Network-First Service Worker
-// juswundering · Updated 2026-12-18
+// juswundering · Updated 2026-12-29
 
-const CACHE_NAME = "ds-visual-v2-20261218";
+const CACHE_NAME = "ds-visual-v3-20261229";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./privacy.html",
+  "./review_mode.js",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"

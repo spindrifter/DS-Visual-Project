@@ -1602,5 +1602,28 @@
       });
     })();
   </script>
+  <script>
+    window.JW_REVIEW_MODE_ENABLED = true;
+    window.JW_REVIEW_CONTEXT = function () {
+      var v = (typeof state !== "undefined" && state.view) ? state.view : "home";
+      var screenMap = {
+        home: "Home",
+        chat: "Start a Visual Fix",
+        balance: "Balance & Pricing"
+      };
+      var locMap = {
+        home: "viewHome",
+        chat: "viewChat" + ((typeof state !== "undefined" && state.os) ? " (" + state.os + ")" : ""),
+        balance: "viewBalance"
+      };
+      return {
+        app: "DS Visual Support",
+        screen: screenMap[v] || "Home",
+        locationId: locMap[v] || v,
+        theme: document.body.classList.contains("dark-mode") ? "Night" : "Day"
+      };
+    };
+  </script>
+  <script src="review_mode.js"></script>
 </body>
 </html>
