@@ -123,19 +123,23 @@
 
     .action-grid { display: flex; flex-direction: column; gap: 12px; }
     .action-tile-row {
-      display: flex; align-items: center; gap: 8px; width: 100%;
+      display: flex; align-items: center; gap: 14px; width: 100%;
       background: var(--glass-strong); border: 1px solid var(--border);
       border-radius: 14px; padding-right: 14px;
     }
     .action-tile {
       flex: 1; min-width: 0; width: 100%; text-align: left; background: transparent; border: none;
-      border-radius: 14px; padding: 16px 8px 16px 16px; color: var(--text-main); cursor: pointer;
+      border-radius: 14px; padding: 16px 10px 16px 16px; color: var(--text-main); cursor: pointer;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .action-tile-main { display: flex; flex-direction: column; gap: 4px; }
     .action-tile-title { font-family: Georgia, serif; font-size: 16.5px; font-weight: 700; color: var(--amber-text); }
     .action-tile-sub { font-size: 13px; color: var(--text-muted); line-height: 1.35; }
-    .action-arrow { font-size: 18px; font-weight: 800; color: var(--amber-text); }
+    .action-arrow { font-size: 18px; font-weight: 800; color: var(--amber-text); flex-shrink: 0; padding: 2px 6px; margin-right: 2px; }
+    .scroll-cue {
+      text-align: center; font-size: 12.5px; font-weight: 700; color: var(--amber-text);
+      opacity: 0.9; padding-top: 2px; letter-spacing: 0.01em;
+    }
 
     .card {
       background: var(--glass-strong); border: 1px solid var(--border); border-radius: 14px;
@@ -607,7 +611,7 @@
 
     <div class="help-intro" id="helpIntroTop">
       <span class="info-dot" aria-hidden="true">i</span>
-      <span><strong style="display:block;font-size:15.5px;margin-bottom:4px;">Read these instructions first:</strong>Tap any <strong>i</strong> icon to see what it does and why it helps. Tap outside a card to close it. Or press <strong>Play</strong> below for a 3-minute guided walkthrough.</span>
+      <span><strong style="display:block;font-size:15.5px;margin-bottom:4px;">Read these instructions first:</strong>Tap any <strong>i</strong> icon next to a control to see what that control does and why it helps. The <strong>→</strong> arrow opens that screen. Tap outside a box to close it, or press <strong>Play</strong> below for a 4-minute guided walkthrough.</span>
     </div>
 
     <div class="audio-bar" id="audioBar">
@@ -644,7 +648,7 @@
               <span class="info-dot" role="button" tabindex="0" data-help="help-balanceTile" aria-label="About Balance and Pricing Details">i</span>
             </div>
             <div id="help-balanceTile" class="help-pop hidden" data-scope="home">
-              <p><strong>What it does:</strong> Opens your wallet balance, per-fix pricing, and the 3-Strike Guarantee page.</p>
+              <p><strong>What this button does:</strong> Opens your wallet balance, per-fix pricing, and the 3-Strike Guarantee page.</p>
               <p><strong>Why it helps:</strong> Lets you check exact costs and refund rules calmly before you start.</p>
             </div>
           </div>
@@ -654,14 +658,14 @@
               <button id="goChatBtn" class="action-tile" type="button">
                 <div class="action-tile-main">
                   <span class="action-tile-title">2. Start a Visual Fix</span>
-                  <span class="action-tile-sub">Pick your device, add a screenshot or file if helpful, and describe what is happening.</span>
+                  <span class="action-tile-sub">Pick your device and describe what is happening in plain words.</span>
                 </div>
                 <span class="action-arrow">→</span>
               </button>
               <span class="info-dot" role="button" tabindex="0" data-help="help-startFix" aria-label="About Start a Visual Fix">i</span>
             </div>
             <div id="help-startFix" class="help-pop hidden" data-scope="home">
-              <p><strong>What it does:</strong> Opens the 1-screen intake form where you pick your device and describe the problem.</p>
+              <p><strong>What this button does:</strong> Opens the 1-screen intake form where you pick your device and describe the problem.</p>
               <p><strong>Why it helps:</strong> Gets you straight into fixing your issue in one tap.</p>
             </div>
           </div>
@@ -671,17 +675,13 @@
       <div class="brand-sub" style="text-align:center;">
         Supported now: Win 11 · iPhone · iPad · Mac · Android (ChromeOS in Phase 2)
       </div>
+      <div class="scroll-cue" id="homeScrollCue">Scroll down for more ↓</div>
     </section>
 
     <!-- 5-STEP INTAKE & FIX VIEW -->
     <section id="viewChat" class="panel hidden">
       <div class="panel-body">
         <h2 class="screen-title">Start a Visual Fix</h2>
-
-        <div class="help-intro">
-          <span class="info-dot" aria-hidden="true">i</span>
-          <span>Tap any <strong>i</strong> icon beside a step for a quick explanation. Tap outside a card to close it.</span>
-        </div>
 
         <div class="badge-row">
           <div class="turn-badge" id="turnBadge">Quick Check · 1 of 3</div>
@@ -757,7 +757,7 @@
         <!-- Step 5: Welcoming 512-character box -->
         <div class="field">
           <div class="label-row"><label for="chatInput">5. Describe what is happening in your own words (<span id="charCount">0</span> / 512)</label><span class="info-dot" role="button" tabindex="0" data-help="help-box" aria-label="About the problem description box">i</span></div>
-          <div class="helper-text">Use the 512-character box to share this—say anything you want. All skill levels are welcome.</div>
+          <div class="helper-text">Write in everyday words. All skill levels are welcome. If you leave spare room, we automatically add your device details to help find the fix.</div>
           <div class="box-wrap">
             <textarea id="chatInput" class="problem-box" maxlength="512" placeholder="Tap here to type or use your keyboard mic"></textarea>
             <span id="charLeft" class="box-counter">512 left</span>
@@ -796,14 +796,9 @@
       <div class="panel-body">
         <h2 class="screen-title">Account &amp; Pricing</h2>
 
-        <div class="help-intro">
-          <span class="info-dot" aria-hidden="true">i</span>
-          <span>Tap any <strong>i</strong> icon below to see how pricing and refunds protect you. Tap outside a card to close it.</span>
-        </div>
-
         <div class="card">
           <div class="card-head">
-            <div class="balance-label" id="balanceBig" style="font-size:22px;padding:0;">Your balance will be displayed</div>
+            <div class="balance-label" id="balanceBig" style="font-size:19px;line-height:1.25;padding:0;white-space:normal;min-width:0;flex:1;overflow-wrap:anywhere;">Your balance will be displayed</div>
             <span class="info-dot" role="button" tabindex="0" data-help="help-wallet" aria-label="About Prepaid wallet">i</span>
           </div>
           <span>Prepaid wallet · Annual rollover active</span>
@@ -818,7 +813,7 @@
             <strong>Tier 1 Instant Fix: $1.00</strong>
             <span class="info-dot" role="button" tabindex="0" data-help="help-tier1" aria-label="About Tier 1 pricing">i</span>
           </div>
-          <span>Verified step-by-step fix. If it does not work, tap "Did not fix it?" for an instant $1.00 credit back.</span>
+          <span>Quick check from our verified visual guide library. If it does not work, tap "Did not fix it?" for an instant $1.00 credit back.</span>
           <div id="help-tier1" class="help-pop hidden" data-scope="balance">
             <p><strong>What it does:</strong> Deducts $1.00 when a verified fix is shown, with an instant credit-back if it does not work.</p>
             <p><strong>Why it helps:</strong> One low, flat price — the exact same rate for individuals and businesses alike.</p>
@@ -830,7 +825,7 @@
             <strong>Tier 2 Central Engineer AI: $1.50</strong>
             <span class="info-dot" role="button" tabindex="0" data-help="help-tier2" aria-label="About Tier 2 pricing">i</span>
           </div>
-          <span>Used only if Tier 1 cannot match your issue. You pay $1.50 only if solved ($0 if unsolved).</span>
+          <span>Optional deeper live research when Tier 1 has no match. You only pay $1.50 if you confirm it solved your issue ($0 if unsolved).</span>
           <div id="help-tier2" class="help-pop hidden" data-scope="balance">
             <p><strong>What it does:</strong> Runs only when Tier 1 has no match. Charges $1.50 only when you confirm "Fixed it" ($0 if unsolved).</p>
             <p><strong>Why it helps:</strong> Safe way to tackle rarer problems with zero financial risk if it fails.</p>
@@ -842,7 +837,7 @@
             <strong>Bonus Pack &amp; Commercial Contracts</strong>
             <span class="info-dot" role="button" tabindex="0" data-help="help-packs" aria-label="About bonus packs and commercial contracts">i</span>
           </div>
-          <span>$50 pack gives $55 credit (10% bonus) for families and small businesses sharing a wallet. Larger commercial contracts: prices upon application.</span>
+          <span>$50 pack gives $55 credit (10% bonus) for families and small businesses sharing a wallet. Commercial contracts: prices upon application.</span>
           <div id="help-packs" class="help-pop hidden" data-scope="balance">
             <p><strong>What it does:</strong> Adds a 10% bonus ($55 credit on a $50 pack) available to everyone under strict price parity, with custom contracts priced upon application.</p>
             <p><strong>Why it helps:</strong> Gives families and small teams extra value while keeping the exact same per-fix rates ($1.00 / $1.50) for every customer.</p>
@@ -854,10 +849,10 @@
             <strong>Fair-Use &amp; 3-Strike Guarantee</strong>
             <span class="info-dot" role="button" tabindex="0" data-help="help-fair" aria-label="About Fair-Use and 3-Strike Guarantee">i</span>
           </div>
-          <span>Up to 2 instant credit-backs per 30 days, 1 refund per issue. If 3 fixes in a row do not work, we stop and refund your unused balance.</span>
+          <span>Fair use: up to 2 instant credit-backs per 30 days (1 refund per issue). If 3 fixes in a row fail, we stop and refund any unused balance.</span>
           <div id="help-fair" class="help-pop hidden" data-scope="balance">
-            <p><strong>What it does:</strong> Allows up to 2 instant credit-backs per 30 days and 1 refund per issue. After 3 unsolved fixes in a row, the app pauses and refunds your unused balance.</p>
-            <p><strong>Why it helps:</strong> Honest protection for both sides — no human escalation loops. If DS Visual is not the right fit, we refund your unused balance.</p>
+            <p><strong>What it does:</strong> Covers up to 2 instant credit-backs every 30 days, limited to 1 refund per issue. After 3 unsolved fixes in a row, the app pauses and refunds your remaining credit.</p>
+            <p><strong>Why it helps:</strong> Protects you from wasting money if we cannot fix your issue, and keeps pricing fair for everyone.</p>
           </div>
         </div>
       </div>
@@ -1049,6 +1044,12 @@
       $("viewChat").classList.toggle("hidden", v !== "chat");
       $("viewBalance").classList.toggle("hidden", v !== "balance");
       $("balanceTabBtn").classList.toggle("active", v === "balance");
+      const intro = $("helpIntroTop");
+      if (intro) intro.classList.toggle("hidden", v !== "home");
+      const bar = $("audioBar");
+      const audioEl = $("walkthroughAudio");
+      const tourActive = (typeof tourDriving !== "undefined" && tourDriving) || (audioEl && !audioEl.paused);
+      if (bar) bar.classList.toggle("hidden", v !== "home" && !tourActive);
       applyGuideUI();
     }
 
@@ -1401,7 +1402,7 @@
 
     $("shotHelpBtn").onclick = () => {
       const box = $("shotHelpBox");
-      box.textContent = SCREENSHOT_HELP[state.os] || SCREENSHOT_HELP.windows_11;
+      box.textContent = (SCREENSHOT_HELP[state.os] || SCREENSHOT_HELP.windows_11) + " (Switch device above for other shortcuts.)";
       box.classList.toggle("hidden");
     };
 
@@ -1412,7 +1413,7 @@
         state.os = b.dataset.os;
         $("ipadNotice").classList.toggle("hidden", state.os !== "ipados");
         if (!$("shotHelpBox").classList.contains("hidden")) {
-          $("shotHelpBox").textContent = SCREENSHOT_HELP[state.os] || SCREENSHOT_HELP.windows_11;
+          $("shotHelpBox").textContent = (SCREENSHOT_HELP[state.os] || SCREENSHOT_HELP.windows_11) + " (Switch device above for other shortcuts.)";
         }
         state.activeIssue = null;
         state.awaitingTier2OptIn = false;
